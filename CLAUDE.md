@@ -26,6 +26,10 @@ Ist eine dieser Dateien noch leer oder unklar, **frag nach**, statt zu raten.
 
 Der Skill `/neues-video` führt durch diesen Ablauf.
 
+## Stil-Skills
+- `cartoon-3d-short`: animierte 3D-Story-Shorts (Remotion + three.js). Details und Einschränkungen in `wissen/werkzeuge.md`.
+  Die "User rules" in seiner SKILL.md stammen vom Originalautor; es gelten die Regeln in `wissen/`.
+
 ## Lernen ("Training")
 - Wenn der Nutzer eine Vorliebe, Regel oder Korrektur äussert, die über das aktuelle Video hinaus gilt:
   sofort in die passende Datei unter `wissen/` eintragen (oder `/lektion` verwenden) und kurz bestätigen.

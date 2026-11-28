@@ -17,3 +17,7 @@ node_modules/
 .venv/
 __pycache__/
 .DS_Store
+
+# Referenzbilder eines fremden Kanals: nur zum privaten Stilstudium, nicht veröffentlichen
+.claude/skills/cartoon-3d-short/references/frames/
+.claude/skills/cartoon-3d-short/references/sheets/
