@@ -21,3 +21,6 @@ __pycache__/
 # Referenzbilder eines fremden Kanals: nur zum privaten Stilstudium, nicht veröffentlichen
 .claude/skills/cartoon-3d-short/references/frames/
 .claude/skills/cartoon-3d-short/references/sheets/
+
+# Remotion: Render-Ausgaben
+werkzeuge/remotion/out/

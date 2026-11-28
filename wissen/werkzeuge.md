@@ -5,8 +5,8 @@ Welche Tools Claude für die Produktion zur Verfügung stehen. Bei neuen Anbindu
 | Werkzeug | Zweck | Status |
 |---|---|---|
 | Texteditor / Repo | Briefing, Skript, Storyboard | ✅ verfügbar |
-| FFmpeg | Schneiden, Zusammenfügen, Untertitel, Audio | ⏳ noch nicht eingerichtet |
-| Remotion (React) + three.js | Animierte Videos per Code | ⏳ Vorlagen vorhanden (Skill `cartoon-3d-short`), Remotion-Projekt noch nicht eingerichtet |
+| FFmpeg | Schneiden, Zusammenfügen, Untertitel, Audio | ✅ in der Cloud-Umgebung vorhanden |
+| Remotion (React) + three.js | Animierte Videos per Code | ✅ eingerichtet in `werkzeuge/remotion/`, Brücken-Vorlage rendert (Stills getestet 2026-11-28) |
 | Sprachausgabe (TTS) | Voice-over | ⏳ noch nicht angebunden |
 | Bild-/Videogenerierung | KI-generiertes Bildmaterial | ⏳ noch nicht angebunden |
 
