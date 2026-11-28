@@ -35,3 +35,10 @@ Optional: Kenney-CC0-Modelle unter `public/bridge/kenney/`; ohne sie fehlen nur 
   Sie sind per `.gitignore` vom Repo ausgeschlossen und dürfen nicht veröffentlicht werden.
   Die Messberichte (`references/reports/`, `STYLE_BIBLE.md`) sind im Repo.
 - Geschichte, Figuren und Stimme sind immer eigene. Die Referenzen dienen nur dem Look.
+
+**Anpassung für Deutsch:**
+- Tempo: ~3.0–3.3 Wörter/s statt 3.7. Das Timing ergibt sich ohnehin aus `words.json` der deutschen Aufnahme.
+- Skript-Formel übertragen, nicht übersetzen: Hook als Paradox im ersten Satz; "You see," → z. B. "Der Grund:" / "Das Problem:";
+  "Luckily … / Unluckily …" → "Zum Glück … / Zum Pech …"; Pointe im letzten Satz.
+- Schilder, Plakate oder Texte in der 3D-Welt ebenfalls auf Deutsch.
+- Die Spracherkennung für `words.json` muss Deutsch können (z. B. Whisper).
