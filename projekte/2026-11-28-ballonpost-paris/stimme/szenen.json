@@ -1,0 +1,974 @@
+{
+ "fps": 30,
+ "total": 2170,
+ "scenes": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 123,
+   "text": "Die erste Flugabwehrkanone der Welt wurde gebaut um Briefe abzuschiessen",
+   "words": [
+    {
+     "w": "Die",
+     "f": 0
+    },
+    {
+     "w": "erste",
+     "f": 6
+    },
+    {
+     "w": "Flugabwehrkanone",
+     "f": 15
+    },
+    {
+     "w": "der",
+     "f": 42
+    },
+    {
+     "w": "Welt",
+     "f": 46
+    },
+    {
+     "w": "wurde",
+     "f": 55
+    },
+    {
+     "w": "gebaut",
+     "f": 62
+    },
+    {
+     "w": "um",
+     "f": 79
+    },
+    {
+     "w": "Briefe",
+     "f": 83
+    },
+    {
+     "w": "abzuschiessen",
+     "f": 94
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "a": 123,
+   "b": 320,
+   "text": "Herbst 1870 Die Preussen haben Paris eingekesselt und kein einziger Brief kommt mehr aus der Stadt",
+   "words": [
+    {
+     "w": "Herbst",
+     "f": 125
+    },
+    {
+     "w": "1870",
+     "f": 140
+    },
+    {
+     "w": "Die",
+     "f": 184
+    },
+    {
+     "w": "Preussen",
+     "f": 188
+    },
+    {
+     "w": "haben",
+     "f": 200
+    },
+    {
+     "w": "Paris",
+     "f": 205
+    },
+    {
+     "w": "eingekesselt",
+     "f": 217
+    },
+    {
+     "w": "und",
+     "f": 242
+    },
+    {
+     "w": "kein",
+     "f": 248
+    },
+    {
+     "w": "einziger",
+     "f": 257
+    },
+    {
+     "w": "Brief",
+     "f": 271
+    },
+    {
+     "w": "kommt",
+     "f": 280
+    },
+    {
+     "w": "mehr",
+     "f": 286
+    },
+    {
+     "w": "aus",
+     "f": 290
+    },
+    {
+     "w": "der",
+     "f": 294
+    },
+    {
+     "w": "Stadt",
+     "f": 298
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "a": 320,
+   "b": 411,
+   "text": "Also machen die Pariser ihre Bahnhöfe zu Ballonfabriken",
+   "words": [
+    {
+     "w": "Also",
+     "f": 322
+    },
+    {
+     "w": "machen",
+     "f": 328
+    },
+    {
+     "w": "die",
+     "f": 334
+    },
+    {
+     "w": "Pariser",
+     "f": 338
+    },
+    {
+     "w": "ihre",
+     "f": 350
+    },
+    {
+     "w": "Bahnhöfe",
+     "f": 357
+    },
+    {
+     "w": "zu",
+     "f": 372
+    },
+    {
+     "w": "Ballonfabriken",
+     "f": 376
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "a": 411,
+   "b": 574,
+   "text": "Matrosen flechten Seile die Gaswerke füllen Leuchtgas ein und wer sich traut wird Pilot",
+   "words": [
+    {
+     "w": "Matrosen",
+     "f": 413
+    },
+    {
+     "w": "flechten",
+     "f": 428
+    },
+    {
+     "w": "Seile",
+     "f": 440
+    },
+    {
+     "w": "die",
+     "f": 459
+    },
+    {
+     "w": "Gaswerke",
+     "f": 463
+    },
+    {
+     "w": "füllen",
+     "f": 478
+    },
+    {
+     "w": "Leuchtgas",
+     "f": 486
+    },
+    {
+     "w": "ein",
+     "f": 501
+    },
+    {
+     "w": "und",
+     "f": 516
+    },
+    {
+     "w": "wer",
+     "f": 520
+    },
+    {
+     "w": "sich",
+     "f": 523
+    },
+    {
+     "w": "traut",
+     "f": 528
+    },
+    {
+     "w": "wird",
+     "f": 544
+    },
+    {
+     "w": "Pilot",
+     "f": 549
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "a": 574,
+   "b": 718,
+   "text": "Der erste Ballon steigt auf voller Briefe Dann noch einer Und noch einer",
+   "words": [
+    {
+     "w": "Der",
+     "f": 576
+    },
+    {
+     "w": "erste",
+     "f": 582
+    },
+    {
+     "w": "Ballon",
+     "f": 589
+    },
+    {
+     "w": "steigt",
+     "f": 599
+    },
+    {
+     "w": "auf",
+     "f": 607
+    },
+    {
+     "w": "voller",
+     "f": 624
+    },
+    {
+     "w": "Briefe",
+     "f": 634
+    },
+    {
+     "w": "Dann",
+     "f": 659
+    },
+    {
+     "w": "noch",
+     "f": 664
+    },
+    {
+     "w": "einer",
+     "f": 668
+    },
+    {
+     "w": "Und",
+     "f": 687
+    },
+    {
+     "w": "noch",
+     "f": 693
+    },
+    {
+     "w": "einer",
+     "f": 699
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "a": 718,
+   "b": 818,
+   "text": "Sogar ein Minister fliegt einfach über die preussischen Linien davon",
+   "words": [
+    {
+     "w": "Sogar",
+     "f": 720
+    },
+    {
+     "w": "ein",
+     "f": 728
+    },
+    {
+     "w": "Minister",
+     "f": 732
+    },
+    {
+     "w": "fliegt",
+     "f": 745
+    },
+    {
+     "w": "einfach",
+     "f": 755
+    },
+    {
+     "w": "über",
+     "f": 766
+    },
+    {
+     "w": "die",
+     "f": 772
+    },
+    {
+     "w": "preussischen",
+     "f": 776
+    },
+    {
+     "w": "Linien",
+     "f": 790
+    },
+    {
+     "w": "davon",
+     "f": 797
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "a": 818,
+   "b": 924,
+   "text": "Die Preussen schiessen mit Gewehren hinterher aber das reicht ihnen nicht",
+   "words": [
+    {
+     "w": "Die",
+     "f": 820
+    },
+    {
+     "w": "Preussen",
+     "f": 824
+    },
+    {
+     "w": "schiessen",
+     "f": 835
+    },
+    {
+     "w": "mit",
+     "f": 845
+    },
+    {
+     "w": "Gewehren",
+     "f": 848
+    },
+    {
+     "w": "hinterher",
+     "f": 859
+    },
+    {
+     "w": "aber",
+     "f": 883
+    },
+    {
+     "w": "das",
+     "f": 887
+    },
+    {
+     "w": "reicht",
+     "f": 891
+    },
+    {
+     "w": "ihnen",
+     "f": 898
+    },
+    {
+     "w": "nicht",
+     "f": 903
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "a": 924,
+   "b": 1042,
+   "text": "Also lässt Moltke bei Krupp eine Kanone bauen Nur für Ballone",
+   "words": [
+    {
+     "w": "Also",
+     "f": 926
+    },
+    {
+     "w": "lässt",
+     "f": 932
+    },
+    {
+     "w": "Moltke",
+     "f": 940
+    },
+    {
+     "w": "bei",
+     "f": 952
+    },
+    {
+     "w": "Krupp",
+     "f": 956
+    },
+    {
+     "w": "eine",
+     "f": 966
+    },
+    {
+     "w": "Kanone",
+     "f": 972
+    },
+    {
+     "w": "bauen",
+     "f": 985
+    },
+    {
+     "w": "Nur",
+     "f": 1006
+    },
+    {
+     "w": "für",
+     "f": 1014
+    },
+    {
+     "w": "Ballone",
+     "f": 1020
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "a": 1042,
+   "b": 1114,
+   "text": "Ab jetzt starten die Ballone nur noch nachts",
+   "words": [
+    {
+     "w": "Ab",
+     "f": 1044
+    },
+    {
+     "w": "jetzt",
+     "f": 1048
+    },
+    {
+     "w": "starten",
+     "f": 1060
+    },
+    {
+     "w": "die",
+     "f": 1068
+    },
+    {
+     "w": "Ballone",
+     "f": 1071
+    },
+    {
+     "w": "nur",
+     "f": 1083
+    },
+    {
+     "w": "noch",
+     "f": 1087
+    },
+    {
+     "w": "nachts",
+     "f": 1092
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "a": 1114,
+   "b": 1173,
+   "text": "Zum Glück sieht man nachts keine Ballone",
+   "words": [
+    {
+     "w": "Zum",
+     "f": 1116
+    },
+    {
+     "w": "Glück",
+     "f": 1120
+    },
+    {
+     "w": "sieht",
+     "f": 1127
+    },
+    {
+     "w": "man",
+     "f": 1133
+    },
+    {
+     "w": "nachts",
+     "f": 1137
+    },
+    {
+     "w": "keine",
+     "f": 1144
+    },
+    {
+     "w": "Ballone",
+     "f": 1150
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "a": 1173,
+   "b": 1265,
+   "text": "Zum Pech sieht man nachts auch nicht wohin man fliegt",
+   "words": [
+    {
+     "w": "Zum",
+     "f": 1175
+    },
+    {
+     "w": "Pech",
+     "f": 1181
+    },
+    {
+     "w": "sieht",
+     "f": 1194
+    },
+    {
+     "w": "man",
+     "f": 1200
+    },
+    {
+     "w": "nachts",
+     "f": 1204
+    },
+    {
+     "w": "auch",
+     "f": 1212
+    },
+    {
+     "w": "nicht",
+     "f": 1217
+    },
+    {
+     "w": "wohin",
+     "f": 1230
+    },
+    {
+     "w": "man",
+     "f": 1238
+    },
+    {
+     "w": "fliegt",
+     "f": 1244
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "a": 1265,
+   "b": 1376,
+   "text": "Die Ville d'Orléans startet Richtung Tours mit vier Säcken Post",
+   "words": [
+    {
+     "w": "Die",
+     "f": 1267
+    },
+    {
+     "w": "Ville",
+     "f": 1273
+    },
+    {
+     "w": "d'Orléans",
+     "f": 1279
+    },
+    {
+     "w": "startet",
+     "f": 1294
+    },
+    {
+     "w": "Richtung",
+     "f": 1306
+    },
+    {
+     "w": "Tours",
+     "f": 1315
+    },
+    {
+     "w": "mit",
+     "f": 1331
+    },
+    {
+     "w": "vier",
+     "f": 1338
+    },
+    {
+     "w": "Säcken",
+     "f": 1346
+    },
+    {
+     "w": "Post",
+     "f": 1354
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "a": 1376,
+   "b": 1482,
+   "text": "Fünfzehn Stunden später landet sie im Schnee In Norwegen",
+   "words": [
+    {
+     "w": "Fünfzehn",
+     "f": 1378
+    },
+    {
+     "w": "Stunden",
+     "f": 1388
+    },
+    {
+     "w": "später",
+     "f": 1398
+    },
+    {
+     "w": "landet",
+     "f": 1415
+    },
+    {
+     "w": "sie",
+     "f": 1424
+    },
+    {
+     "w": "im",
+     "f": 1427
+    },
+    {
+     "w": "Schnee",
+     "f": 1432
+    },
+    {
+     "w": "In",
+     "f": 1452
+    },
+    {
+     "w": "Norwegen",
+     "f": 1457
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "a": 1482,
+   "b": 1555,
+   "text": "Der Grund Ein Ballon hat kein Steuer",
+   "words": [
+    {
+     "w": "Der",
+     "f": 1484
+    },
+    {
+     "w": "Grund",
+     "f": 1488
+    },
+    {
+     "w": "Ein",
+     "f": 1509
+    },
+    {
+     "w": "Ballon",
+     "f": 1513
+    },
+    {
+     "w": "hat",
+     "f": 1524
+    },
+    {
+     "w": "kein",
+     "f": 1528
+    },
+    {
+     "w": "Steuer",
+     "f": 1534
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "a": 1555,
+   "b": 1726,
+   "text": "Stell dir eine Pusteblume vor Du entscheidest wann sie losfliegt Der Wind entscheidet wo sie landet",
+   "words": [
+    {
+     "w": "Stell",
+     "f": 1557
+    },
+    {
+     "w": "dir",
+     "f": 1563
+    },
+    {
+     "w": "eine",
+     "f": 1566
+    },
+    {
+     "w": "Pusteblume",
+     "f": 1571
+    },
+    {
+     "w": "vor",
+     "f": 1588
+    },
+    {
+     "w": "Du",
+     "f": 1607
+    },
+    {
+     "w": "entscheidest",
+     "f": 1613
+    },
+    {
+     "w": "wann",
+     "f": 1632
+    },
+    {
+     "w": "sie",
+     "f": 1638
+    },
+    {
+     "w": "losfliegt",
+     "f": 1642
+    },
+    {
+     "w": "Der",
+     "f": 1667
+    },
+    {
+     "w": "Wind",
+     "f": 1672
+    },
+    {
+     "w": "entscheidet",
+     "f": 1681
+    },
+    {
+     "w": "wo",
+     "f": 1699
+    },
+    {
+     "w": "sie",
+     "f": 1703
+    },
+    {
+     "w": "landet",
+     "f": 1708
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "a": 1726,
+   "b": 1834,
+   "text": "Ein Ballon voller Gas ist genau das nur mit Postsäcken drin",
+   "words": [
+    {
+     "w": "Ein",
+     "f": 1728
+    },
+    {
+     "w": "Ballon",
+     "f": 1732
+    },
+    {
+     "w": "voller",
+     "f": 1740
+    },
+    {
+     "w": "Gas",
+     "f": 1747
+    },
+    {
+     "w": "ist",
+     "f": 1759
+    },
+    {
+     "w": "genau",
+     "f": 1765
+    },
+    {
+     "w": "das",
+     "f": 1776
+    },
+    {
+     "w": "nur",
+     "f": 1793
+    },
+    {
+     "w": "mit",
+     "f": 1797
+    },
+    {
+     "w": "Postsäcken",
+     "f": 1801
+    },
+    {
+     "w": "drin",
+     "f": 1817
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "a": 1834,
+   "b": 1976,
+   "text": "Am Ende verlassen rund sechsundsechzig Ballone die Stadt mit über zwei Millionen Briefen",
+   "words": [
+    {
+     "w": "Am",
+     "f": 1836
+    },
+    {
+     "w": "Ende",
+     "f": 1839
+    },
+    {
+     "w": "verlassen",
+     "f": 1847
+    },
+    {
+     "w": "rund",
+     "f": 1857
+    },
+    {
+     "w": "sechsundsechzig",
+     "f": 1862
+    },
+    {
+     "w": "Ballone",
+     "f": 1884
+    },
+    {
+     "w": "die",
+     "f": 1895
+    },
+    {
+     "w": "Stadt",
+     "f": 1899
+    },
+    {
+     "w": "mit",
+     "f": 1914
+    },
+    {
+     "w": "über",
+     "f": 1921
+    },
+    {
+     "w": "zwei",
+     "f": 1930
+    },
+    {
+     "w": "Millionen",
+     "f": 1939
+    },
+    {
+     "w": "Briefen",
+     "f": 1953
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "a": 1976,
+   "b": 2066,
+   "text": "Und die Post aus Norwegen Die wurde trotzdem zugestellt",
+   "words": [
+    {
+     "w": "Und",
+     "f": 1978
+    },
+    {
+     "w": "die",
+     "f": 1980
+    },
+    {
+     "w": "Post",
+     "f": 1983
+    },
+    {
+     "w": "aus",
+     "f": 1991
+    },
+    {
+     "w": "Norwegen",
+     "f": 1995
+    },
+    {
+     "w": "Die",
+     "f": 2020
+    },
+    {
+     "w": "wurde",
+     "f": 2024
+    },
+    {
+     "w": "trotzdem",
+     "f": 2029
+    },
+    {
+     "w": "zugestellt",
+     "f": 2041
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "a": 2066,
+   "b": 2170,
+   "text": "Sogar der Sack den die Piloten unterwegs ins Meer geworfen hatten",
+   "words": [
+    {
+     "w": "Sogar",
+     "f": 2068
+    },
+    {
+     "w": "der",
+     "f": 2076
+    },
+    {
+     "w": "Sack",
+     "f": 2079
+    },
+    {
+     "w": "den",
+     "f": 2090
+    },
+    {
+     "w": "die",
+     "f": 2093
+    },
+    {
+     "w": "Piloten",
+     "f": 2096
+    },
+    {
+     "w": "unterwegs",
+     "f": 2108
+    },
+    {
+     "w": "ins",
+     "f": 2122
+    },
+    {
+     "w": "Meer",
+     "f": 2125
+    },
+    {
+     "w": "geworfen",
+     "f": 2131
+    },
+    {
+     "w": "hatten",
+     "f": 2143
+    }
+   ]
+  }
+ ]
+}

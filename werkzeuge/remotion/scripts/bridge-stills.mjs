@@ -13,7 +13,7 @@ const [prefix, frames, scale = "0.5"] = process.argv.slice(2);
 const browserExecutable = process.env.BROWSER_EXECUTABLE || undefined;
 const chromiumOptions = { gl: process.env.GL || "angle" }; // Cloud ohne GPU: GL=swangle
 const serveUrl = await bundle({ entryPoint: path.resolve(process.env.BRIDGE_ENTRY || "src/index.ts"), publicDir: path.resolve("public") });
-const composition = await selectComposition({ serveUrl, id: "BridgeShort", browserExecutable, chromiumOptions });
+const composition = await selectComposition({ serveUrl, id: process.env.COMP || "BridgeShort", browserExecutable, chromiumOptions });
 const onBrowserLog = (l) => { if (l.type === "error" || l.type === "warning") console.log(`[${l.type}]`, l.text.slice(0, 300)); };
 for (const f of frames.split(",").map(Number)) {
   const t0 = Date.now();
