@@ -38,6 +38,10 @@ Der Skill `/neues-video` führt durch diesen Ablauf.
 
 ## Feste Regeln
 - **Alle Videos auf Deutsch** (Erzählstimme, Texte, Titel). Gilt auch für Stil-Skills, deren Vorlagen Englisch vorsehen.
+- **Erzählstimme per Sprachausgabe (TTS)**, nicht selbst aufgenommen.
+- **Keine Untertitel** (vorerst).
+- **Fakten immer recherchieren und mit Quellen im Skript belegen**; Unsicheres nicht behaupten.
+- **Produktion (Rendern) auf dem Rechner des Nutzers**, sobald verbunden; die Cloud nur für Planung und Testbilder.
 
 ## Repository-Konventionen
 - Grosse Mediendateien (Rohmaterial, fertige Renders) werden **nicht** eingecheckt (siehe `.gitignore`).
