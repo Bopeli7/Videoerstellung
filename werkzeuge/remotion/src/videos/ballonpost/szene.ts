@@ -133,14 +133,14 @@ const S2c = (f: number) => dolly([9, 1.7, TOR[2] - 48], [0, 5.5, TOR[2]], pushK(
 const S5a = (f: number) => { const y = B(5, f)[1]; return dolly([16, 2.2 + 0.55 * (y - 7.5), 30], [0, 4 + 0.85 * (y - 7.5), -18], pushK(f, 574, 0.0018), { fov: 46 }); };
 // Szene 6: neben dem Korb in der Luft, dann Neigung hinunter auf die Linien ("davon")
 const S6a = (f: number) => { const k = korb(B(6, f)); return dolly(add(k, [5.5, 1.2, -4.5]), add(k, [0, 1.3, 0]), pushK(f, 718, 0.0025), { fov: 38 }); };
-const S6b = (f: number) => { const k = korb(B(6, f)); return { pos: add(k, [4.5, 3.5, -7.5]), look: add(k, [-6, -60, 22]), fov: 46, roll: -0.04 }; };
+const S6b = (f: number) => { const k = korb(B(6, f)); return { pos: add(k, [5.5, 4.0, -9.5]), look: add(k, [-3, -8, 8]), fov: 50, roll: -0.04 }; }; // Korb oben im Bild, darunter die Linien
 // Szene 7: im Lager, Blick schräg nach oben (Salve), Ballon klein am Himmel
-const S7a = (f: number) => dolly([22, 2.2, LAGER_R + 52], [0, 9, LAGER_R + 20], pushK(f, 818, 0.002), { fov: 48, roll: 0.03 });
-const S7b = (f: number) => dolly([10, 1.6, LAGER_R + 14], [4, 1.9, LAGER_R + 26], pushK(f, 881, 0.0025), { fov: 38 });
+const S7a = (f: number) => dolly([10, 1.8, LAGER_R + 47], [0, 5, LAGER_R + 30], pushK(f, 818, 0.002), { fov: 48, roll: 0.03 });
+const S7b = (f: number) => dolly([-1, 1.6, LAGER_R + 13], [-3, 1.9, LAGER_R + 24], pushK(f, 881, 0.0025), { fov: 38 });
 // Szene 9: Platz bei Nacht, Ballon löst sich
 const S9a = (f: number) => { const y = B(9, f)[1]; return dolly([12, 2.0, 16], [0, 6.5 + 0.6 * (y - 7.5), -20], pushK(f, 1042, 0.0016), { fov: 44, roll: -0.02 }); };
 // Szene 10: Wachposten blickt in den Nachthimmel (Gegenschuss auf das Lager) -> Pilot am Korb
-const S10a = (f: number) => dolly([5, 1.4, LAGER_R + 8], [0, 9, LAGER_R - 14], pushK(f, 1114, 0.0025), { fov: 42 });
+const S10a = (f: number) => dolly([4.2, 1.5, LAGER_R + 8.5], [0.4, 3.4, LAGER_R - 8], pushK(f, 1114, 0.0025), { fov: 42 });
 const S10b = (f: number) => { const k = korb(B(10, f)); return dolly(add(k, [3.6, 1.6, 3.0]), add(k, [0, 1.6, 0]), pushK(f, 1150, 0.003), { fov: 36 }); };
 const S11a = (f: number) => { const k = korb(B(11, f)); return dolly(add(k, [2.8, 1.7, 2.4]), add(k, [0, 1.6, 0]), pushK(f, 1173, 0.0022), { fov: 34, roll: 0.04 }); };
 // Szene 12: Gare du Nord bei Nacht, "Ville d'Orléans" steigt; Schwenk über die Säcke zum Wegweiser
@@ -191,7 +191,7 @@ export const DOF: Dof[] = [
   { f: 44, cInf: 0 }, // Ballon am Himmel
   { f: 92, cInf: 12 },
   { f: 123, cInf: 0 }, // Luftbild
-  { f: 246, cInf: 10 }, // am Tor
+  { f: 246, cInf: 7, focus: () => [4.8, 1.6, TOR[2] - 26] }, // am Tor: Schärfe auf Briefträger und Wache
   { f: 320, cInf: 0 },
   { f: 718, cInf: 10, focus: (f) => korb(B(6, f)) }, // neben dem Korb
   { f: 783, dur: 28, cInf: 0 },

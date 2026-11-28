@@ -18,6 +18,8 @@ export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
   build?: Build;
+  /** Ballonpost: Querstreifen auf dem Oberteil (Matrosen), Hutband (Képi), Umhängetasche, Halstuch */
+  stripes?: string; band?: string; bag?: string; scarf?: string;
 };
 type P2 = [number, number];
 
@@ -412,6 +414,42 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(body, null, ow);
     const [bx, by] = R([[cx, yb + 1 * u]])[0];
     p.ell(bx, by, 0.45 * W, 0.05 * HH, "#1d1b22", ow, 0, 360, (a * 180) / Math.PI);
+  } else if (o.hat === "pickelhaube") { // preussischer Lederhelm: Kuppel, Schirm, Messingspitze und Adlerschild
+    const cut = crown + 0.36 * HH, col = "#26262e";
+    const n = hp.length, keep = (y: number) => y < cut;
+    const startIdx = Math.max(0, hp.findIndex(([, y], i) => keep(y) && !keep(hp[(i + n - 1) % n][1])));
+    const arc = [...hp.slice(startIdx), ...hp.slice(0, startIdx)].filter(([, y]) => keep(y)).map(([x, y]) => [cx + (x - cx) * 1.06, hc + (y - hc) * 1.06] as P2);
+    if (arc.length < 3) return;
+    const deg = (a * 180) / Math.PI;
+    p.poly(R([[cx - 6 * u, crown + 2 * u], [cx + 6 * u, crown + 2 * u], [cx, crown - 30 * u]]), "#d9b24c", 2.2 * u); // Spitze
+    const [sx, sy] = R([[cx, crown + 3 * u]])[0];
+    p.ell(sx, sy, 10 * u, 4 * u, "#d9b24c", 2 * u, 0, 360, deg);
+    p.shadedFill(arc, col, shade(col, 0.7), light, H.a, 0.35);
+    p.poly(arc, null, ow);
+    if (side) p.poly(R([[cx + 36 * u, cut - 2 * u], [cx + 64 * u, cut + 6 * u], [cx + 36 * u, cut + 5 * u]]), "#16171b", 2.5 * u);
+    else {
+      const [px, py] = R([[cx + 3 * u * facing, cut + 1.5 * u]])[0];
+      p.ell(px, py, 36 * u, 0.05 * HH, "#16171b", 2.5 * u, 0, 180, deg); // Schirm
+      const [bx, by] = R([[cx, cut - 0.16 * HH]])[0];
+      p.ell(bx, by, 9 * u, 10 * u, "#d9b24c", 2 * u, 0, 360, deg);
+      p.ell(bx, by - u, 4 * u, 3 * u, "#a8852f", 0, 0, 360, deg);
+    }
+  } else if (o.hat === "kepi") { // französisches Képi: niedriger, nach oben schmaler Zylinder, Band, Lederschirm
+    const yb = crown + 0.24 * HH, ht = 0.4 * HH, wb = 44 * u, wt = 37 * u, col = o.cap ?? "#2c3a66";
+    const body = R([...sag(yb, wb).reverse(), [cx - wt, yb - ht], [cx + wt, yb - ht]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, wt, 0.4);
+    if (o.band) p.clip(body, () => p.band(R([[cx - wb - 5 * u, yb - 0.08 * HH], [cx + wb + 5 * u, yb - 0.08 * HH]]), o.band!, 0.14 * HH, 1.2 * u));
+    p.poly(body, null, ow);
+    const deg = (a * 180) / Math.PI;
+    if (side) p.poly(R([[cx + 34 * u, yb - 1 * u], [cx + 58 * u, yb + 7 * u], [cx + 32 * u, yb + 6 * u]]), "#16171b", 2.5 * u);
+    else { const [px, py] = R([[cx + 3 * u * facing, yb + 3 * u]])[0]; p.ell(px, py, 32 * u, 0.045 * HH, "#16171b", 2.5 * u, 0, 180, deg); }
+  } else if (o.hat === "matelot") { // Matrosenmütze: flache Scheibe mit rotem Pompon
+    const deg = (a * 180) / Math.PI, [bx, by] = R([[cx, crown + 0.13 * HH]])[0], col = o.cap ?? "#1f2a4a";
+    p.ell(bx, by - 0.04 * HH, 0.42 * W, 0.12 * HH, col, ow, 180, 360, deg);
+    p.ell(bx, by, 0.5 * W, 0.075 * HH, col, ow, 0, 360, deg);
+    p.ell(bx, by + 0.035 * HH, 0.47 * W, 0.03 * HH, "#f2efe6", 1.5 * u, 0, 360, deg);
+    const [qx, qy] = R([[cx, crown - 0.06 * HH]])[0];
+    p.ell(qx, qy, 10 * u, 9 * u, "#d23a3a", 2.5 * u);
   } else if (o.hat === "bonnet") {
     const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
     p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);
@@ -424,7 +462,9 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
 // ---------------- bodies ----------------
 export type Arms = [P2[], P2[]];
 /** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
-export type Prop = null | "icecream" | "shako" | ["hammer", number];
+export type Prop = null | "icecream" | "shako" | ["hammer", number]
+  /** Ballonpost: Gewehr im Anschlag nach oben, Fernrohr am Auge, Karte (1 = verkehrt herum), Zylinder gelüftet, Brief */
+  | "aim" | "telescope" | ["map", number] | "hatup" | "letter";
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -507,14 +547,32 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const sw = mode === "march" || mode === "stroll" ? Math.sin(two * phase) : 0;
   // rifle at the order: butt by the right hip, held by the hanging right hand, muzzle past the crown
   const R0: P2 = [300 + 47 * u, torsoBot + 0.12 * HH], R1: P2 = [300 + 64 * u, crown - 0.32 * HH];
-  const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
+  const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll") && prop !== "aim";
+  // Gewehr im Anschlag: Kolben an der rechten Schulter, Mündung schräg nach oben links (bleibt auf der Karte)
+  const A0: P2 = [tcx + 0.62 * T.a, chin + 0.32 * HH], A1: P2 = [tcx - 0.95 * T.a - 38 * u, Math.max(18, crown - 0.62 * HH)];
+  const isMap = Array.isArray(prop) && prop[0] === "map";
   type Arm = { pts: [P2, P2, P2]; front: boolean };
   const arms: Arm[] = [];
   if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
-  else {
+  else if (prop === "aim") {
+    const G1 = lerp2(A0, A1, 0.5), G2 = lerp2(A0, A1, 0.08);
+    arms.push({ pts: [sh(-1), [tcx - 0.9 * T.a, sh(-1)[1] + 0.25 * HH], G1], front: true });
+    arms.push({ pts: [sh(1), [tcx + 1.1 * T.a + 6 * u, sh(1)[1] + 0.35 * HH], G2], front: true });
+  } else if (isMap) {
+    for (const s of [-1, 1]) arms.push({ pts: [sh(s), [tcx + s * (1.05 * T.a + 4 * u), sh(s)[1] + 0.4 * HH], [tcx + s * 0.78 * T.a, chin + 0.62 * HH]], front: true });
+  } else {
     arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
-    if (rifle) {
+    if (prop === "telescope") {
+      const S = sh(1);
+      arms.push({ pts: [S, [tcx + 1.1 * T.a + 8 * u, S[1] + 0.1 * HH], [300 + 30 * u, hc + 14 * u]], front: true });
+    } else if (prop === "hatup") {
+      const S = sh(1);
+      arms.push({ pts: [S, [tcx + 1.15 * T.a + 12 * u, S[1] - 0.28 * HH], [tcx + 1.22 * T.a + 16 * u, S[1] - 0.72 * HH]], front: true });
+    } else if (prop === "letter") {
+      const S = sh(1);
+      arms.push({ pts: [S, [tcx + 1.05 * T.a + 4 * u, S[1] + 0.42 * HH], [tcx + 0.35 * T.a, chin + 0.52 * HH]], front: true });
+    } else if (rifle) {
       const G = lerp2(R0, R1, 0.1);
       arms.push({ pts: [sh(1), [tcx + 1.12 * T.a + 5 * u, sh(1)[1] + 0.45 * HH], G], front: false });
     } else if (wave !== undefined) {
@@ -560,6 +618,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.poly([[xc - 3.5 * u, yc - 3.5 * u], [xc + 3.5 * u, yc - 3.5 * u], [xc + 3.5 * u, yc + 3.5 * u], [xc - 3.5 * u, yc + 3.5 * u]], "#d9dde0", 1.5 * u);
       }
       if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
+      if (o.stripes) for (let y = chin + 0.16 * HH; y < torsoBot; y += 0.14 * HH) p.band([[tcx - 1.3 * T.a, y], [tcx + 1.3 * T.a, y]], o.stripes, 0.06 * HH, 0);
       for (let i = 0; i < 4; i++) {
         const y = chin + 0.12 * HH + i * 0.2 * HH;
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
@@ -569,6 +628,28 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
     p.inkRing(tp, ow, thick);
   }
+  if (o.scarf) {
+    p.band([[tcx - 0.62 * T.a, chin + 0.07 * HH], [tcx + 0.62 * T.a, chin + 0.07 * HH]], o.scarf, 0.1 * HH, 1.6 * u, "round");
+    p.band([[tcx + 0.25 * T.a, chin + 0.1 * HH], [tcx + 0.42 * T.a, chin + 0.42 * HH]], o.scarf, 0.08 * HH, 1.6 * u, "round");
+  }
+  if (o.bag) { // Umhängetasche: Riemen von der linken Schulter zur rechten Hüfte
+    p.band([[tcx - 0.7 * T.a, chin + 0.08 * HH], [tcx + 0.85 * T.a, torsoBot - 0.18 * HH]], shade(o.bag, 0.8), 4.5 * u, 1.5 * u);
+    p.poly(rrect(tcx + 0.55 * T.a, torsoBot - 0.3 * HH, tcx + 1.35 * T.a, torsoBot + 0.18 * HH, 6 * u), o.bag, 2.2 * u);
+    p.stroke([[tcx + 0.55 * T.a, torsoBot - 0.12 * HH], [tcx + 1.35 * T.a, torsoBot - 0.12 * HH]], 2 * u);
+  }
+  if (prop === "aim") {
+    p.band([A0, A1], "#7a4b2a", 5.5 * u, 1.5 * u, "round");
+    p.band([lerp2(A0, A1, 0.55), A1], "#8d949c", 2.6 * u, 1.2 * u, "round");
+  }
+  if (isMap) { // Karte vor der Brust; ein Nordpfeil verrät, ob sie richtig herum gehalten wird
+    const flip = (prop as ["map", number])[1] > 0.5, x0 = tcx - 0.95 * T.a, x1 = tcx + 0.95 * T.a, y0 = chin + 0.3 * HH, y1 = chin + 0.92 * HH;
+    p.poly([[x0, y0], [x1, y0 + 4 * u], [x1 - 2 * u, y1], [x0 + 2 * u, y1 - 3 * u]], "#efe2bf", 2.4 * u);
+    p.stroke([[x0 + 10 * u, y0 + 22 * u], [x0 + 40 * u, y0 + 40 * u], [x0 + 70 * u, y0 + 30 * u]], 2 * u, "#5d7aa0");
+    p.stroke([[x0 + 20 * u, y1 - 18 * u], [x0 + 55 * u, y1 - 30 * u]], 2 * u, "#8a6b46");
+    const ax = x1 - 22 * u, ay = (y0 + y1) / 2, d = flip ? 1 : -1;
+    p.poly([[ax, ay + d * 22 * u], [ax - 7 * u, ay + d * 4 * u], [ax + 7 * u, ay + d * 4 * u]], "#c8323a", 1.2 * u);
+    p.stroke([[ax, ay + d * 4 * u], [ax, ay - d * 16 * u]], 2 * u);
+  }
   // in front of the body: hands holding props
   for (const a of arms) if (a.front) {
     drawArm(a);
@@ -577,7 +658,11 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);
       p.ell(hx, hy - 19 * u, 11 * u, 10 * u, "#f7c6d9", 2.2 * u);
       p.dot(hx, hy, 5.5 * u);
-    } else if (Array.isArray(prop)) {
+    } else if (prop === "letter") {
+      p.poly([[hx - 22 * u, hy - 10 * u], [hx + 20 * u, hy - 14 * u], [hx + 22 * u, hy + 14 * u], [hx - 20 * u, hy + 18 * u]], "#f7f2e4", 2 * u);
+      p.stroke([[hx - 21 * u, hy - 10 * u], [hx, hy + 4 * u], [hx + 20 * u, hy - 13 * u]], 1.6 * u);
+      p.dot(hx, hy, 5.5 * u);
+    } else if (Array.isArray(prop) && prop[0] === "hammer") {
       const ang = rad(-70 + 105 * clamp(prop[1], 0, 1));
       const Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
       p.band(Rh([[hx, hy + 12 * u], [hx, hy - 44 * u]]), "#8a5a34", 5 * u, 1.5 * u, "round");
@@ -601,6 +686,23 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+  if (prop === "telescope") { // Messingrohr vom rechten Auge schräg nach oben, Hand davor
+    const ex = 300 + 13 * u * (1 + 0.5 * facing), ey = hc;
+    p.band([[ex, ey], [ex + 100 * u, ey - 52 * u]], "#c79a3e", 12 * u, 2 * u, "butt");
+    p.band([[ex + 55 * u, ey - 28.6 * u], [ex + 100 * u, ey - 52 * u]], "#a87d2c", 15 * u, 2 * u, "butt");
+    p.dot(300 + 30 * u, hc + 14 * u, 5.5 * u);
+  }
+  if (prop === "hatup") { // gelüfteter Zylinder über der erhobenen Hand
+    const a = arms.find((x) => x.front);
+    if (a) {
+      const [hx, hy] = a.pts[2], hw = 0.3 * W, ht = 0.7 * HH, col = "#2e2a36";
+      p.rot = null;
+      p.poly([[hx - hw, hy - 6 * u], [hx + hw, hy - 6 * u], [hx + hw * 1.06, hy - ht], [hx - hw * 1.06, hy - ht]], col, ow);
+      p.band([[hx - hw, hy - 0.16 * HH], [hx + hw, hy - 0.16 * HH]], "#4a3f52", 0.12 * HH, 0.8 * u);
+      p.ell(hx, hy - 4 * u, 0.45 * W, 0.05 * HH, "#1d1b22", ow);
+      p.dot(hx, hy, 5.5 * u);
+    }
+  }
   p.rot = null;
 };
 

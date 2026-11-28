@@ -9,6 +9,8 @@ import { ctex, rep, rng, facadeHD, roofHD, cobbleHD, grassHD, stoneHD, cloudHD }
 import { LIGHTS, LOOK, LightKey, LightPreset } from "./lights";
 import { TONE, CHAR, untone, twoTone } from "./shade";
 import { NOINK } from "./ink";
+import { Pool, Actor, Fx } from "./cast";
+import { figurenParis } from "./figuren";
 import { FPS, SHOTS, ShotDef, V3, camAt, ballonsAt, Ballon, GARE_Z, LAUNCH, MAUER_R, TOR, KANONE, LAGER_R } from "./szene";
 
 const TAU = Math.PI * 2;
@@ -291,6 +293,10 @@ export class Paris {
   private ballons: BallonMesh[] = [];
   private flags: THREE.Mesh[] = [];
   private M: Mats = {};
+  private pool = new Pool(); private actors: Actor[] = []; private fxs: Fx[] = [];
+  private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
+  private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
+  private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }
 
   constructor(kit: Kit) {
     const R = this.root, M = this.M;
@@ -416,7 +422,7 @@ export class Paris {
     b.add(ground(-44, 44, GARE_Z - 175, GARE_Z - 14, 4, 0.02), lam("ballast", () => ({ color: "#8f857a" })));
     // Platanen und Gaslaternen am Boulevard und um den Platz
     const lamps: V3[] = [];
-    for (let z = 26; z < MAUER_R - 60; z += 12) for (const s of [-1, 1]) { prop(b, kit, "tree_oak", s * 12, 0, z, 9 + r() * 1.5, r() * 6); lamps.push([s * 9.6, 0, z + 6]); }
+    for (let z = 44; z < MAUER_R - 60; z += 12) for (const s of [-1, 1]) { prop(b, kit, "tree_oak", s * 12, 0, z, 9 + r() * 1.5, r() * 6); lamps.push([s * 9.6, 0, z + 6]); }
     for (let x = -52; x <= 52; x += 13) lamps.push([x, 0, 9]);
     for (let z = -32; z <= 2; z += 12) for (const s of [-1, 1]) lamps.push([s * 57, 0, z]);
     const lampG = new THREE.BoxGeometry(0.42, 0.55, 0.42);
@@ -552,6 +558,43 @@ export class Paris {
     // Ballone
     const bl = ballonsAt(id, t);
     this.ballons.forEach((m, i) => { if (i < bl.length) m.set(bl[i], t, this.M); else m.g.visible = false; });
+    // Figuren und Effekte (wie world.ts der Brücke)
+    const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
+    const st = figurenParis(id, t, { pos: cam.position, right, sun: sunDir }, sunDir);
+    this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    let ai = 0;
+    const used: Actor[] = [];
+    for (const p of st.places) {
+      const sc2 = p.scale ?? 1;
+      if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(p.x, p.y + 1.1 * sc2, p.z), 3.5))) continue;
+      const a = this.actor(ai++), [w, h, k] = p.size ?? [300, 500, 0.5];
+      a.r = this.pool.req(p.key, w, h, k, p.draw);
+      a.mesh.visible = true;
+      a.mesh.position.set(p.x, p.y, p.z);
+      a.mesh.rotation.set(0, p.yaw ?? Math.atan2(cam.position.x - p.x, cam.position.z - p.z), p.roll ?? 0);
+      a.mesh.scale.set(p.mirror ? -sc2 : sc2, sc2, sc2);
+      a.mesh.castShadow = L.actorShadow;
+      used.push(a);
+    }
+    for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = false;
+    let fi = 0;
+    const fused: Fx[] = [];
+    for (const p of st.fx) {
+      if (!this.frustum.intersectsSphere(this.sph.set(this.v.set(p.x, p.y, p.z), Math.max(p.w, p.h)))) continue;
+      const e = this.fx(fi++);
+      e.r = this.pool.req(p.key, p.cw, p.ch, 1, p.draw);
+      e.use(!!p.soft);
+      e.mesh.visible = true;
+      e.mesh.position.set(p.x, p.y, p.z);
+      if (p.flat) e.mesh.rotation.set(-Math.PI / 2, 0, p.rot ?? 0);
+      else { e.mesh.quaternion.copy(cam.quaternion); e.mesh.rotateZ(p.rot ?? 0); }
+      e.mesh.scale.set(p.w, p.h, 1);
+      fused.push(e);
+    }
+    for (let i = fi; i < this.fxs.length; i++) this.fxs[i].mesh.visible = false;
+    this.pool.flush();
+    for (const a of used) a.bind();
+    for (const e of fused) e.bind();
     return focus;
   }
 }

@@ -36,7 +36,7 @@ export const LIGHTS: Record<LightKey, LightPreset> = {
   // (nie schwarz), Nebel = dunkles Horizontblau. Warme Lichtquellen (Laternen, Fenster) sind emissiv und blühen.
   night: {
     az: 110, el: 38,
-    lit: [0.42, 0.5, 0.78], shade: [0.1, 0.11, 0.21], lift: [0.03, 0.04, 0.1], lambert: 0.35, sideK: 0.84, term: 0.2,
+    lit: [0.3, 0.36, 0.6], shade: [0.1, 0.11, 0.21], lift: [0.03, 0.04, 0.1], lambert: 0.35, sideK: 0.84, term: 0.2,
     charTint: [0.55, 0.62, 0.86], charShade: 0.8, charGrad: 0.08, bodyGrad: 0.22, sideTint: [0.8, 0.84, 1.0],
     blob: [0.55, 0.58, 0.7], actorShadow: false,
     top: "#0c1430", hor: "#2a3a66", skyCurve: [0.0, 0.5, 0.6], fog: "#24325c", fogNear: 30, fogFar: 340, sunDisc: "#000000",
@@ -77,6 +77,6 @@ export const LOOK: Record<LightKey, WorldLook> = {
     water: { near: "#16264a", mid: "#122040", far: "#1c2c54", crest: "#4a6aa0", trough: "#0a1430", glint: "#c8d8ff", shade: [0.5, 0.56, 0.72] },
     cloud: { lit: "#5a6a9a", mid: "#3e4c7a", shade: "#2a3560" },
     bounce: [0, 0, 0],
-    sat: 1.0,
+    sat: 0.72, // Mondlicht entsättigt: sonst leuchtet beschienenes Gras grell grün neben den Schattenfassaden
   },
 };
