@@ -37,7 +37,7 @@ Der Skill `/neues-video` führt durch diesen Ablauf.
 - Nie Wissen stillschweigend löschen; veraltete Einträge als überholt markieren und begründen.
 
 ## Feste Regeln
-_(werden im Lauf des Projekts ergänzt)_
+- **Alle Videos auf Deutsch** (Erzählstimme, Texte, Titel). Gilt auch für Stil-Skills, deren Vorlagen Englisch vorsehen.
 
 ## Repository-Konventionen
 - Grosse Mediendateien (Rohmaterial, fertige Renders) werden **nicht** eingecheckt (siehe `.gitignore`).
