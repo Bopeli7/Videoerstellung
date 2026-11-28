@@ -1,0 +1,19 @@
+# Fertige Renders und Zwischendateien
+projekte/*/render/
+*.tmp
+*.cache
+
+# Grosse Mediendateien (Rohmaterial)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.aiff
+*.psd
+
+# Werkzeuge
+node_modules/
+.venv/
+__pycache__/
+.DS_Store
