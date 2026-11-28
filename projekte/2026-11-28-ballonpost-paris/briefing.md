@@ -9,6 +9,6 @@
 - **Länge:** 55–70 s
 - **Kernbotschaft:** Ein Ballon fliegt dorthin, wo der Wind will, und trotzdem kam die Post an.
 - **Stil:** Skill `cartoon-3d-short` (2D-Figuren in 3D-Welt)
-- **Stimme:** Sprachausgabe (TTS), Deutsch; Färbung (neutral / Schweizer) noch offen
+- **Stimme:** Sprachausgabe (TTS), Deutsch; neutrales Hochdeutsch, keine Schweizer Färbung
 - **Untertitel:** keine (vorerst)
 - **Call to Action:** keiner (endet auf dem letzten Wort, wie in der Formel)

@@ -10,6 +10,7 @@ projekte/*/render/
 *.avi
 *.wav
 *.aiff
+*.mp3
 *.psd
 
 # Werkzeuge
@@ -24,3 +25,5 @@ __pycache__/
 
 # Remotion: Render-Ausgaben
 werkzeuge/remotion/out/
+# Local secrets written by `elevenlabs onboard`
+/.env

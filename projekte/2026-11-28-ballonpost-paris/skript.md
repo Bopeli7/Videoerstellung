@@ -1,6 +1,6 @@
 # Skript: Die Ballonpost von Paris – v1 (2026-11-28)
 
-**Format:** 9:16, Ziel 55–70 s · **Sprechtempo:** ~3.0–3.3 Wörter/s · **Status:** ⏳ wartet auf Freigabe
+**Format:** 9:16, Ziel 55–70 s · **Sprechtempo:** ~3.0–3.3 Wörter/s · **Status:** ✅ freigegeben (2026-11-28)
 
 ## Fakten und Quellen
 - Belagerung von Paris: 19.9.1870 bis 28.1.1871; Paris ist von Post, Bahn und Telegraf abgeschnitten.

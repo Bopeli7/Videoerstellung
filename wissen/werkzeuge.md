@@ -5,10 +5,11 @@ Welche Tools Claude für die Produktion zur Verfügung stehen. Bei neuen Anbindu
 | Werkzeug | Zweck | Status |
 |---|---|---|
 | Texteditor / Repo | Briefing, Skript, Storyboard | ✅ verfügbar |
-| FFmpeg | Schneiden, Zusammenfügen, Untertitel, Audio | ✅ in der Cloud-Umgebung vorhanden |
-| Remotion (React) + three.js | Animierte Videos per Code | ✅ eingerichtet in `werkzeuge/remotion/`, Brücken-Vorlage rendert (Stills getestet 2026-11-28) |
-| Sprachausgabe (TTS) | Voice-over | ⏳ noch nicht angebunden |
+| FFmpeg | Schneiden, Zusammenfügen, Untertitel, Audio | ✅ lokal installiert (winget, 9.1) und in der Cloud vorhanden |
+| Remotion (React) + three.js | Animierte Videos per Code | ✅ eingerichtet in `werkzeuge/remotion/`; lokal auf dem Rechner des Nutzers getestet 2026-11-28 (Intel Arc 140V, `GL=angle`, ~7 s pro Still bei 0.5) |
+| Sprachausgabe (TTS) | Voice-over + Wort-Zeitstempel | ✅ ElevenLabs angebunden (2026-11-28): Schlüssel in `.env` (nicht im Repo), Skript `werkzeuge/remotion/scripts/stimme.mjs` (stimmen / proben / erzeugen), Modell `eleven_v4`, liefert `words.json` direkt (kein Whisper nötig) |
 | Bild-/Videogenerierung | KI-generiertes Bildmaterial | ⏳ noch nicht angebunden |
+| Node.js, Python | Remotion, Ton-Skripte, QA | ✅ lokal installiert (Node 26 LTS, Python 3.12, 2026-11-28) |
 
 Solange ein Werkzeug fehlt: Planung (Briefing, Skript, Storyboard) trotzdem vollständig erstellen,
 damit die Produktion später direkt starten kann.
