@@ -173,40 +173,48 @@ const S1c = (f: number) => dolly([KANONE[0] - 3.4, 1.6, KANONE[2] + 4.2], [KANON
 // Szene 2: Luftbild über die Dächer -> Rückfahrt bis zum Belagerungsring -> am Tor
 const S2a = (f: number) => zoom([-38, 62, -10], [6, 6, 150], 44, pushK(f, 123, 0.0015));
 const S2b = (f: number) => zoom([-60, 600, -60], [0, 0, 220], 46, pushK(f, 186, 0.001)); // steil von oben: das Hallendach bleibt hinter der Kamera
-const S2c = (f: number) => dolly([9, 1.7, TOR[2] - 48], [0, 5.5, TOR[2]], pushK(f, 246, 0.0022), { fov: 44 });
+const S2c = (f: number) => dolly([4.8, 1.65, TOR[2] - 31.5], [4.8, 1.5, TOR[2] - 25], pushK(f, 246, 0.0022), { fov: 40 }); // v3: halbnah, Briefträger + Wache
 // Szene 5: Platz vor der Gare du Nord, Kamera steigt mit dem ersten Ballon; die anderen steigen ins Bild
 const S5a = (f: number) => { const y = B(5, f)[1]; return dolly([16, 2.2 + 0.55 * (y - 7.5), 30], [0, 4 + 0.85 * (y - 7.5), -18], pushK(f, 574, 0.0018), { fov: 46 }); };
+// v3: jubelnde Gruppe im Vordergrund, der Ballon steigt dahinter
+const S5g = (f: number) => dolly([14, 1.55, 25], [6, 2.4, 10], pushK(f, 624, 0.0025), { fov: 46, roll: 0.03 });
 // Szene 6: neben dem Korb in der Luft, dann Neigung hinunter auf die Linien ("davon")
 const S6a = (f: number) => { const k = korb(B(6, f)); return dolly(add(k, [5.5, 1.2, -4.5]), add(k, [0, 1.3, 0]), pushK(f, 718, 0.0025), { fov: 38 }); };
 const S6b = (f: number) => { const k = korb(B(6, f)); return { pos: add(k, [5.5, 4.0, -9.5]), look: add(k, [-3, -8, 8]), fov: 50, roll: -0.04 }; }; // Korb oben im Bild, darunter die Linien
 // Szene 7: im Lager, Blick schräg nach oben (Salve), Ballon klein am Himmel
-const S7a = (f: number) => dolly([10, 1.8, LAGER_R + 47], [0, 5, LAGER_R + 30], pushK(f, 818, 0.002), { fov: 48, roll: 0.03 });
+const S7a = (f: number) => dolly([5, 1.45, LAGER_R + 40.5], [1, 2.3, LAGER_R + 32], pushK(f, 818, 0.002), { fov: 44, roll: 0.03 }); // v3: nah an den Schützen
 const S7b = (f: number) => dolly([-1, 1.6, LAGER_R + 13], [-3, 1.9, LAGER_R + 24], pushK(f, 881, 0.0025), { fov: 38 });
 // Szene 9: Platz bei Nacht, Ballon löst sich
 const S9a = (f: number) => { const y = B(9, f)[1]; return dolly([12, 2.0, 16], [0, 6.5 + 0.6 * (y - 7.5), -20], pushK(f, 1042, 0.0016), { fov: 44, roll: -0.02 }); };
+// v3: Matrosen an den Leinen, nah
+const S9s = (f: number) => dolly([1.6, 1.6, -10.5], [0.2, 2.4, -17], pushK(f, 1042, 0.0025), { fov: 46 });
 // Szene 10: Wachposten blickt in den Nachthimmel (Gegenschuss auf das Lager) -> Pilot am Korb
 const S10a = (f: number) => dolly([4.2, 1.5, LAGER_R + 8.5], [0.4, 3.4, LAGER_R - 8], pushK(f, 1114, 0.0025), { fov: 42 });
 const S10b = (f: number) => { const k = korb(B(10, f)); return dolly(add(k, [3.6, 1.6, 3.0]), add(k, [0, 1.6, 0]), pushK(f, 1150, 0.003), { fov: 36 }); };
 const S11a = (f: number) => { const k = korb(B(11, f)); return dolly(add(k, [2.8, 1.7, 2.4]), add(k, [0, 1.6, 0]), pushK(f, 1173, 0.0022), { fov: 34, roll: 0.04 }); };
+const S11m = (f: number) => { const k = korb(B(11, f)); return dolly(add(k, [1.3, 1.55, 1.5]), add(k, [0, 1.35, 0]), pushK(f, 1215, 0.003), { fov: 30, roll: -0.04 }); }; // v3: Einschub auf die verkehrte Karte
 // Szene 12: Gare du Nord bei Nacht, "Ville d'Orléans" steigt; Schwenk über die Säcke zum Wegweiser
 const S12a = (f: number) => { const y = B(12, f)[1]; return dolly([20, 3.5, 22], [0, 9 + 0.4 * (y - 7.5), -26], pushK(f, 1265, 0.0016), { fov: 46 }); };
+const S12p = (f: number) => { const k = korb(B(12, f)); return dolly(add(k, [2.4, 1.8, 3.0]), add(k, [0, 1.6, 0]), pushK(f, 1304, 0.003), { fov: 36 }); }; // v3: die zwei Piloten
 const S12b = (f: number) => { const k = korb(B(12, f)); return dolly(add(k, [5, 0.6, 7]), add(k, [0, -0.4, 0]), pushK(f, 1336, 0.0025), { fov: 36, roll: -0.03 }); };
 // Szene 17: golden, Kran über die Dächer, viele Ballone
 const S17a = (f: number) => dolly([-30, 22, 70], [0, 40, -20], pushK(f, 1834, 0.0015), { fov: 46 });
 const S17b = (f: number) => dolly([-55, 120, 150], [0, 50, -20], pushK(f, 1860, 0.001), { fov: 48 });
+const S17g = (f: number) => dolly([14, 1.55, 25], [4, 4.5, -10], pushK(f, 1900, 0.0025), { fov: 48, roll: -0.03 }); // v3: Jubel auf dem Platz
 // Szene 3-4: Bahnhofshalle (Welt bahnhof, Front bei z = 0, Halle nach -z)
-const S3a = (f: number) => dolly([10, 6, -3], [0, 4, -50], pushK(f, 320, 0.0018), { fov: 50 });
+const S3a = (f: number) => dolly([-6.5, 1.4, -46], [-7, 0.8, -53], pushK(f, 320, 0.0022), { fov: 46 }); // v3: Näherinnen nah, die Halle dahinter
 const S3b = (f: number) => dolly([0.6, 6.2, -1.0], [-3.7, 7.8, -12], pushK(f, 362, 0.0025, 0.006, 30), { fov: 46, roll: -0.03 }); // Banner + Arbeiter auf der Leiter
-const S4a = (f: number) => dolly([21.6, 2.7, -13.5], [26, 1.9, -22.5], pushK(f, 411, 0.0025), { fov: 42 }); // auf dem Bahnsteig, Säule links ausser Bild
+const S4a = (f: number) => dolly([23.2, 2.25, -17.6], [27.3, 1.75, -22.6], pushK(f, 411, 0.0025), { fov: 42 }); // v3: nah an den Matrosen
 const S4b = (f: number) => dolly([17, 3.2, -26], [6, 4.5, -40], pushK(f, 461, 0.002), { fov: 48, roll: 0.03 });
 const S4c = (f: number) => dolly([17.4, 1.75, -27.6], [14.2, 1.6, -31.6], pushK(f, 518, 0.0022, 0.007, 30), { fov: 36, roll: -0.03 });
 // Szene 8: Werkhalle Krupp (Welt krupp)
-const S8a = (f: number) => dolly([3.2, 2.5, 1.2], [0.4, 1.4, -6.6], pushK(f, 924, 0.0025), { fov: 40 });
-const S8b = (f: number) => dolly([-4.2, 1.35, -8.9], [-6.4, 1.1, -12.3], pushK(f, 983, 0.003), { fov: 38, roll: 0.03 });
+const S8a = (f: number) => dolly([2.2, 1.85, -3.0], [0.2, 1.45, -8.0], pushK(f, 924, 0.0025), { fov: 42 }); // v3: nah an Tisch und Plan
+const S8b = (f: number) => dolly([-5.6, 1.4, -10.0], [-7.0, 1.25, -12.2], pushK(f, 983, 0.003), { fov: 40, roll: 0.03 });
 const S8c = (f: number) => dolly([-2.5, 1.7, 4.5], [5, 1.6, -10], pushK(f, 1004, 0.002, 0.007, 30), { fov: 44 });
 // Szene 13: Norwegen, Landung im Schnee, dann der Elch
 const S13a = (f: number) => dolly([16, 2.6, 22], [-12, 7, 0], pushK(f, 1376, 0.0018), { fov: 48 });
 const S13b = (f: number) => dolly([9, 1.9, 12], [-1.5, 2.6, 0], pushK(f, 1413, 0.0025), { fov: 46, roll: 0.04 });
+const S13p = (f: number) => dolly([3.5, 1.2, 8], [0.4, 0.8, 2.4], pushK(f, 1425, 0.003), { fov: 42, roll: -0.03 }); // v3: benommene Piloten im Schnee
 const S13c = (f: number) => dolly([9, 1.8, 12], [13, 1.7, -1], pushK(f, 1450, 0.002), { fov: 42, roll: -0.02 });
 // Szene 14: Europa-Karte von Süden, hoch über Frankreich
 const S14a = (f: number) => dolly([-70, 430, 380], [-30, 0, -60], pushK(f, 1482, 0.0012), { fov: 50 });
@@ -230,18 +238,18 @@ const S19b = (f: number) => dolly([4.0, 1.6, 33.6], [0.5, 1.3, 39.0], pushK(f, 2
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }, { f: beat(1, "Welt"), cut: true, s: S1b }, { f: beat(1, "abzuschiessen"), cut: true, s: S1c }],
   2: [{ f: 123, s: S2a }, { f: beat(2, "Preussen"), dur: 60, s: S2b }, { f: beat(2, "kein einziger"), cut: true, s: S2c }],
-  5: [{ f: 574, s: S5a }],
+  5: [{ f: 574, s: S5a }, { f: 622, cut: true, s: S5g }, { f: beat(5, "noch einer"), cut: true, s: S5a }],
   6: [{ f: 718, s: S6a }, { f: beat(6, "Linien"), dur: 28, s: S6b }],
   7: [{ f: 818, s: S7a }, { f: beat(7, "aber"), cut: true, s: S7b }],
-  9: [{ f: 1042, s: S9a }],
+  9: [{ f: 1042, s: S9s }, { f: 1081, cut: true, s: S9a }],
   10: [{ f: 1114, s: S10a }, { f: beat(10, "keine Ballone"), cut: true, s: S10b }],
-  11: [{ f: 1173, s: S11a }],
-  12: [{ f: 1265, s: S12a }, { f: beat(12, "vier"), dur: 30, s: S12b }],
-  17: [{ f: 1834, s: S17a }, { f: beat(17, "sechsundsechzig"), dur: 40, s: S17b }],
+  11: [{ f: 1173, s: S11a }, { f: 1215, cut: true, s: S11m }],
+  12: [{ f: 1265, s: S12a }, { f: 1304, cut: true, s: S12p }, { f: beat(12, "vier"), dur: 30, s: S12b }],
+  17: [{ f: 1834, s: S17a }, { f: beat(17, "sechsundsechzig"), dur: 40, s: S17b }, { f: 1912, cut: true, s: S17g }],
   3: [{ f: 320, s: S3a }, { f: beat(3, "Ballonfabriken"), dur: 28, s: S3b }],
   4: [{ f: 411, s: S4a }, { f: beat(4, "Gaswerke"), cut: true, s: S4b }, { f: beat(4, "wer sich traut"), cut: true, s: S4c }],
   8: [{ f: 924, s: S8a }, { f: beat(8, "bauen"), cut: true, s: S8b }, { f: beat(8, "Nur"), cut: true, s: S8c }],
-  13: [{ f: 1376, s: S13a }, { f: beat(13, "landet"), cut: true, s: S13b }, { f: beat(13, "In Norwegen"), dur: 24, s: S13c }],
+  13: [{ f: 1376, s: S13a }, { f: beat(13, "landet"), cut: true, s: S13b }, { f: 1425, cut: true, s: S13p }, { f: beat(13, "In Norwegen"), cut: true, s: S13c }],
   14: [{ f: 1482, s: S14a }],
   15: [{ f: 1555, s: S15a }, { f: beat(15, "wann sie"), cut: true, s: S15b }, { f: beat(15, "wo sie"), dur: 30, s: S15c }],
   16: [{ f: 1726, s: S16a }, { f: beat(16, "nur mit"), dur: 28, s: S16b }],
@@ -274,7 +282,7 @@ export const DOF: Dof[] = [
   { f: 44, cInf: 0 }, // Ballon am Himmel
   { f: 92, cInf: 12 },
   { f: 123, cInf: 0 }, // Luftbild
-  { f: 246, cInf: 7, focus: () => [4.8, 1.6, TOR[2] - 26] }, // am Tor: Schärfe auf Briefträger und Wache
+  { f: 246, cInf: 11, focus: () => [4.8, 1.6, TOR[2] - 25.5] }, // am Tor: Schärfe auf Briefträger und Wache
   { f: 320, cInf: 0 },
   { f: 718, cInf: 10, focus: (f) => korb(B(6, f)) }, // neben dem Korb
   { f: 783, dur: 28, cInf: 0 },

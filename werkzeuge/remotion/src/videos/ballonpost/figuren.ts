@@ -118,6 +118,46 @@ const moose = (out: Stage, cam: CamInfo, t: number, x: number, z: number) => {
   blob(out, x, 0, z, 2.2);
 };
 
+// ---------------- v3: Partikel ----------------
+const fxFlocke = (p: Pen) => p.ell(50, 50, 40, 40, "#ffffff", 0);
+const fxFunke = (p: Pen) => { p.ell(50, 50, 30, 30, "#ffd25a", 0); p.ell(50, 50, 14, 14, "#fff6d0", 0); };
+const fxNebel = (p: Pen, u: number) => fxPuff(p, u);
+/** Schneefall in Norwegen, Schneewolke beim Aufprall, Gasnebel in der Halle, Funken am Amboss */
+const partikel = (out: Stage, cam: CamInfo, id: number, t: number) => {
+  const f = Math.round(t * FPS);
+  if (id === 13 || id === 18 || id === 19) { // Flocken in einem Kasten vor der Kamera, fallen schräg
+    const fw = tmp.set(0, 0, 0); void fw;
+    for (let i = 0; i < 70; i++) {
+      const d = 2 + hh(i, 21) * 14, side = (hh(i, 22) - 0.5) * d * 0.9, fall = ((t * (0.5 + 0.4 * hh(i, 23)) + hh(i, 24) * 6) % 6);
+      const x = cam.pos.x + cam.right.x * side + (cam.right.z) * d, z = cam.pos.z + cam.right.z * side - cam.right.x * d;
+      const y = cam.pos.y + 3.2 - fall + 0.15 * Math.sin(t * 1.3 + i);
+      out.fx.push({ key: "flocke", cw: 100, ch: 100, draw: fxFlocke, x: x + 0.3 * Math.sin(t * 0.7 + i), y, z, w: 0.035 + 0.02 * hh(i, 25), h: 0.035 + 0.02 * hh(i, 25), soft: true });
+    }
+  }
+  if (id === 13) { // Schneewolke beim Aufprall (1415)
+    for (let k = 0; k < 6; k++) {
+      const u = (t - 1415 / FPS - k * 0.04) / 1.6;
+      if (u < 0 || u >= 1) continue;
+      const a = k * 1.05;
+      out.fx.push({ key: `nebel${q(u, 30)}`, cw: 300, ch: 300, draw: (p: Pen) => fxNebel(p, q(u, 30)), x: LANDUNG[0] + 1.5 * Math.cos(a) * (0.6 + u * 2.5), y: 0.6 + u * 1.2, z: LANDUNG[2] + 1.5 * Math.sin(a) * (0.6 + u * 2.5), w: 3 + 3 * u, h: 3 + 3 * u, soft: true });
+    }
+  }
+  if (id === 4 && f >= 455) { // Gasnebel an Schlauch und Hülle
+    for (let k = 0; k < 5; k++) {
+      const u = ((t * 0.35 + k * 0.2) % 1);
+      out.fx.push({ key: `nebel${q(u, 30)}`, cw: 300, ch: 300, draw: (p: Pen) => fxNebel(p, q(u, 30)), x: 9 + k * 1.2 + u * 1.5, y: 0.5 + u * 1.8, z: -40 + (k % 2 ? 1.5 : -1.2), w: 1.6 + u * 1.5, h: 1.6 + u * 1.5, soft: true });
+    }
+  }
+  if (id === 8) { // Funken am Amboss (985)
+    for (let i = 0; i < 16; i++) {
+      const u = t - 985 / FPS - 0.01 * (i % 3);
+      if (u < 0 || u > 0.6) continue;
+      const a = hh(i, 31) * Math.PI * 2, sp = 1.5 + 2.5 * hh(i, 32);
+      out.fx.push({ key: "funke", cw: 100, ch: 100, draw: fxFunke, x: -6.35 + Math.cos(a) * sp * u, y: 0.95 + (2.5 * hh(i, 33) + 0.5) * u - 4.9 * u * u, z: -12.0 + Math.sin(a) * sp * u * 0.6, w: 0.07 * (1 - u), h: 0.07 * (1 - u) });
+    }
+  }
+};
+
 // ---------------- Szenen ----------------
 const F = (f: number) => f / FPS;
 const crowdSquare = (out: Stage, cam: CamInfo, t: number, cheer: number, n = 16, night = false) => {
@@ -130,6 +170,16 @@ const crowdSquare = (out: Stage, cam: CamInfo, t: number, cheer: number, n = 16,
     out.places.push(person(cam, 200 + i, o, `f${i % 6}`, x, 0, z, { expr, wave, blink: lidAt(t, 200 + i) }));
     blob(out, x, 0, z);
   }
+};
+/** v3: vier Pariser vorne auf dem Platz, gross im Bild, jubeln und winken (ab t0) */
+const jubelGruppe = (out: Stage, cam: CamInfo, t: number, t0: number) => {
+  ([[6.5, 16], [8, 17.2], [9.6, 16.4], [11, 17.6]] as const).forEach(([x, z], i) => {
+    const on = t >= t0, o = FOLK[(i * 2 + 1) % 6];
+    out.places.push(person(cam, 260 + i, o, `f${(i * 2 + 1) % 6}`, x, 0, z, {
+      expr: on ? (["laugh", "grin", "laugh", "grin"] as Expr[])[i] : "smile", wave: on && i !== 1 ? q(Math.sin(t * 9 + i * 1.7), 30) : undefined,
+      prop: i === 1 ? "letter" : null, blink: lidAt(t, 260 + i) }));
+    blob(out, x, 0, z);
+  });
 };
 const sailors = (out: Stage, cam: CamInfo, t: number, spots: [number, number][], expr: Expr, wave = false) =>
   spots.forEach(([x, z], i) => {
@@ -154,7 +204,7 @@ export const figurenParis = (id: number, t: number, cam: CamInfo, sun: THREE.Vec
     }
     case 2: { // am Tor: Briefträger mit Brief, die Wache schüttelt den Kopf
       if (f < 240) break;
-      const bx = 6.2, bz = TOR[2] - 28, gx = 3.4, gz = TOR[2] - 23.5; // auf der Sichtlinie der Kamera S2c
+      const bx = 5.6, bz = TOR[2] - 26, gx = 4.0, gz = TOR[2] - 24.8; // v3: halbnah nebeneinander
       out.places.push(person(cam, 2, FACTEUR, "fac", bx, 0, bz, { expr: "nervous", prop: "letter", blink: lidAt(t, 2) }));
       blob(out, bx, 0, bz);
       const s = shake(t, F(262));
@@ -164,6 +214,7 @@ export const figurenParis = (id: number, t: number, cam: CamInfo, sun: THREE.Vec
     }
     case 5: { // Start vom Platz: Schaulustige jubeln ab "noch einer", Matrosen lassen los
       crowdSquare(out, cam, t, F(662) - LEAD);
+      jubelGruppe(out, cam, t, F(622));
       sailors(out, cam, t, [[-3.2, -16.5], [3.4, -17.5], [-24, -4.5], [25.5, -10.5]], t > F(600) ? "grin" : "neutral", t > F(600));
       bl.forEach((b, k) => korb(out, cam, t, basketOf(b), [{ o: k ? PILOT2 : PILOT, okey: k ? "pil2" : "pil", expr: "grin", wave: k === 0 ? q(Math.sin(t * 7), 30) : undefined }], 5 + k));
       break;
@@ -216,13 +267,14 @@ export const figurenParis = (id: number, t: number, cam: CamInfo, sun: THREE.Vec
       break;
     }
     case 17:
+      jubelGruppe(out, cam, t, 0);
       bl.forEach((b, k) => korb(out, cam, t, basketOf(b), [{ o: k % 2 ? PILOT2 : PILOT, okey: k % 2 ? "pil2" : "pil", expr: "grin" }], 17 + k));
       break;
     case 3: { // Bahnhofshalle: Arbeiter auf der Leiter zieht das Banner herunter, Näherinnen auf den Stoffbahnen
       const up = f < 376 - 2;
       out.places.push(person(cam, 40, ARBEITER, "arb", -1.1, 5.6, -11.2, { expr: up ? "neutral" : "grin", wave: up ? 1 : q(0.6 + 0.4 * Math.sin(t * 5), 20), blink: lidAt(t, 40) }));
       for (let i = 0; i < 5; i++) {
-        const x = -12 + i * 5 + hh(i, 4) * 1.5, z = -52 - hh(i, 5) * 8;
+        const x = i < 3 ? -7.9 + i * 0.9 : -14 + i * 6, z = i < 3 ? -52.2 - (i % 2) * 1.0 : -58; // v3: drei Näherinnen nah beieinander
         out.places.push(person(cam, 41 + i, FOLK[(i * 3 + 1) % 6], `f${(i * 3 + 1) % 6}`, x, 0.05, z, { mode: "sit", expr: "neutral", blink: lidAt(t, 41 + i) }));
       }
       break;
@@ -240,8 +292,8 @@ export const figurenParis = (id: number, t: number, cam: CamInfo, sun: THREE.Vec
     case 8: { // Werkhalle: der Stratege zeigt auf den Plan, der Schmied schlägt auf "bauen", die Kanone rollt herein
       const ok = t >= F(1006) - LEAD;
       out.places.push(person(cam, 60, STRATEGE, "strat", 0.9, 0, -8.2, { expr: ok ? "smile" : "stern", prop: ok ? null : "point", blink: lidAt(t, 60) }));
-      out.places.push(person(cam, 61, INDUSTRIELLER, "ind", -1.5, 0, -8.0, { expr: ok ? "grin" : "neutral", blink: lidAt(t, 61) }));
-      blob(out, 0.9, 0, -8.2); blob(out, -1.5, 0, -8.0);
+      out.places.push(person(cam, 61, INDUSTRIELLER, "ind", -0.6, 0, -8.0, { expr: ok ? "grin" : "neutral", blink: lidAt(t, 61) }));
+      blob(out, 0.9, 0, -8.2); blob(out, -0.6, 0, -8.0);
       const hit = F(985), n = (t - hit) * FPS, kk = n >= -11 && n < -7 ? 1 - smooth01((n + 11) / 4) : n >= -7 && n < 0 ? 0 : 1;
       out.places.push(person(cam, 62, SCHMIED, "schm", -7.35, 0, -12.1, { expr: n > 0 && n < 12 ? "grin" : "stern", prop: ["hammer", q(kk, 30)], blink: lidAt(t, 62) }));
       blob(out, -7.35, 0, -12.1, 1.1);
@@ -300,6 +352,7 @@ export const figurenParis = (id: number, t: number, cam: CamInfo, sun: THREE.Vec
       break;
     }
   }
+  partikel(out, cam, id, t);
   return out;
 };
 export type { FxPlace };

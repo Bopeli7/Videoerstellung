@@ -9,7 +9,7 @@ import { ctex, rep, rng, facadeHD, roofHD, cobbleHD, grassHD, stoneHD, cloudHD }
 import { LIGHTS, LOOK, LightKey, LightPreset } from "./lights";
 import { TONE, CHAR, untone, twoTone } from "./shade";
 import { NOINK } from "./ink";
-import { TAU, Mats, gareTex, gareWingTex, glassRoofTex, signTex, envTex, wickerTex, sackTex, flagPreussen, flagFrance, discTex, haloTex, ground, ringGeo, M4, kanone } from "./bauteile";
+import { TAU, Mats, gareTex, gareWingTex, glassRoofTex, signTex, envTex, wickerTex, sackTex, flagPreussen, flagFrance, discTex, haloTex, ground, ringGeo, M4, kanone, tafel, tafelTex, kram } from "./bauteile";
 import { Pool, Actor, Fx } from "./cast";
 import { figurenParis } from "./figuren";
 import { buildWelten, updateWelten, WeltenDyn } from "./welten";
@@ -224,6 +224,9 @@ export class Paris {
     M.wicker = lam("wicker2", () => ({ map: rep(wickerTex(), 2, 1) }));
     M.sack = lam("sack", () => ({ map: sackTex() }));
     M.door = lam("gateDoor", () => ({ color: "#5d4632" }));
+    M.kiste = lam("kiste", () => ({ color: "#a87a4a" })); M.band = lam("eisenband", () => ({ color: "#3d3a40" }));
+    M.fass = lam("fass", () => ({ color: "#8a5a34" })); M.sackK = lam("sackKram", () => ({ map: sackTex() }));
+
     for (let k = 0; k < 4; k++) M["env" + k] = lam("env" + k, () => ({ map: envTex(k) }));
     this.lampMat = new THREE.MeshBasicMaterial({ color: "#e8d9b0" });
 
@@ -323,6 +326,11 @@ export class Paris {
     // Wegweiser auf dem Platz (Szene 12): "TOURS" mit Pfeil
     b.add(boxGeo(V(7.95, 0, -12.05), V(8.15, 3.2, -11.85)), M.wagon);
     b.add(boxGeo(V(8.15, 2.35, -12.08), V(10.6, 2.9, -11.82)), lam("signTours", () => ({ map: signTex("tours", "TOURS  →", 512, 120, "#efe2c2", "#3a2a20") })));
+    // v3: Schrift-Gags und Kleinkram
+    tafel(b, lam("gagTor", () => ({ map: tafelTex("tor", ["TOR ZU.", "AUCH FÜR BRIEFE."], 1024, 520, "#efe2c2", "#7a2a22", "#5d4632") })), M.wagon, 4.8, TOR[2] - 21, Math.PI, 1.9, 0.95, 1.4);
+    tafel(b, lam("gagAbflug", () => ({ map: tafelTex("abflug", ["BALLONPOST", "ABFLUG: HIER", "LANDUNG: UNGEWISS"], 1024, 700, "#efe2c2", "#2f4a7a", "#5d4632") })), M.wagon, -3.4, -21.8, 0, 1.6, 1.1, 1.3);
+    kram(b, M, -6.5, -19, 7, 1); kram(b, M, 6, -20, 6, 2); kram(b, M, 22, -12, 5, 3); kram(b, M, -22, -6, 5, 4);
+    kram(b, M, -6, LAGER_R + 38, 8, 5, 2.5); kram(b, M, -8, LAGER_R + 27, 5, 6); kram(b, M, KANONE[0] + 3.5, KANONE[2] + 2.5, 4, 7, 1.2);
     // Preussische Lager rund um die Stadt: Zelte, Kanonen, Fahnen
     const fP = lam("flagPreussen", () => ({ map: flagPreussen(), side: THREE.DoubleSide }));
     const tent = new THREE.ConeGeometry(1.9, 2.6, 6);
@@ -331,6 +339,7 @@ export class Paris {
       for (let i = 0; i < 14; i++) {
         const tx = cx + (r() - 0.5) * 46, tz = cz + (r() - 0.5) * 30;
         if (Math.hypot(tx - KANONE[0], tz - KANONE[2]) < 16) continue;
+        if (Math.abs(tx) < 13 && tz > LAGER_R + 20 && tz < LAGER_R + 46) continue; // v3: Schützenreihe und Kamera frei
         b.add(tent, M.canvas, new THREE.Matrix4().makeTranslation(tx, 1.3, tz));
       }
       for (const dx of [-9, 9]) kanone(b, M, cx + dx * Math.cos(a + Math.PI / 2), cz + dx * Math.sin(a + Math.PI / 2), Math.PI / 2 - a, 0.15);

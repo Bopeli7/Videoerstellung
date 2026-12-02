@@ -147,3 +147,38 @@ export const kanone = (b: Batch, M: Mats, x: number, z: number, yaw: number, ele
   b.add(boxGeo(V(-0.25, 0.4, 0), V(0.25, 0.7, 2.2)), M.wagon, m);
 };
 
+
+// ---------------- v3: Kleinkram und Schrift-Gags ----------------
+/** Tafel/Schild mit mehreren Zeilen (Kreide auf Grün oder Farbe auf Holz), Schrift passt sich der Breite an */
+export const tafelTex = (key: string, lines: string[], w = 1024, h = 640, bg = "#2f4a3a", fg = "#f2efe4", rahmen = "#7a5232") => ctex("tafel_" + key, w, h, (g) => {
+  g.fillStyle = rahmen; g.fillRect(0, 0, w, h);
+  g.fillStyle = bg; g.fillRect(26, 26, w - 52, h - 52);
+  for (let i = 0; i < 30; i++) { g.fillStyle = "rgba(255,255,255,0.03)"; g.fillRect(40 + ((i * 97) % (w - 80)), 40 + ((i * 53) % (h - 80)), 120, 6); }
+  const lh = (h - 120) / lines.length;
+  lines.forEach((t, i) => {
+    let size = Math.round(lh * 0.62);
+    g.font = `bold ${size}px Georgia, serif`;
+    while (size > 12 && g.measureText(t).width > w - 110) { size -= 2; g.font = `bold ${size}px Georgia, serif`; }
+    g.fillStyle = fg; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(t, w / 2, 60 + lh * (i + 0.5));
+  });
+});
+/** Schild auf zwei Pfosten, Front zeigt nach yaw (0 = +z), Unterkante auf y0 */
+export const tafel = (b: Batch, mat: THREE.Material, wood: THREE.Material, x: number, z: number, yaw: number, w: number, h: number, y0 = 1.0) => {
+  const m = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, 0, z);
+  b.add(quad(V(-w / 2, y0, 0.06), V(w / 2, y0, 0.06), V(w / 2, y0 + h, 0.06), V(-w / 2, y0, 0.06).setY(y0 + h)), mat, m);
+  b.add(boxGeo(V(-w / 2 - 0.05, y0 - 0.05, -0.04), V(w / 2 + 0.05, y0 + h + 0.05, 0.05)), wood, m);
+  for (const sx of [-1, 1]) b.add(boxGeo(V(sx * (w / 2 - 0.15) - 0.05, 0, -0.1), V(sx * (w / 2 - 0.15) + 0.05, y0 + 0.1, 0)), wood, m);
+};
+/** Haufen aus Kisten, Fässern und Postsäcken um (cx, cz) */
+export const kram = (b: Batch, M: Mats, cx: number, cz: number, n: number, seed: number, spread = 2.2) => {
+  let s = seed * 9301 + 49297;
+  const r = () => { s = (s * 16807) % 2147483647; return (s % 10000) / 10000; };
+  for (let i = 0; i < n; i++) {
+    const x = cx + (r() - 0.5) * spread * 2, z = cz + (r() - 0.5) * spread * 2, k = r(), yaw = r() * 3;
+    const m = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, 0, z);
+    if (k < 0.4) { const a = 0.45 + r() * 0.35; b.add(boxGeo(V(-a, 0, -a * 0.8), V(a, a * 1.3, a * 0.8)), M.kiste, m); b.add(boxGeo(V(-a - 0.02, a * 0.6, -a * 0.8 - 0.02), V(a + 0.02, a * 0.7, a * 0.8 + 0.02)), M.band, m); }
+    else if (k < 0.7) { b.add(new THREE.CylinderGeometry(0.32, 0.28, 0.9, 14).translate(0, 0.45, 0), M.fass, m); b.add(new THREE.TorusGeometry(0.31, 0.025, 6, 18).rotateX(Math.PI / 2).translate(0, 0.65, 0), M.band, m); }
+    else b.add(new THREE.SphereGeometry(0.32, 12, 8).scale(1, 1.25, 0.8).translate(0, 0.36, 0), M.sackK, m);
+  }
+};

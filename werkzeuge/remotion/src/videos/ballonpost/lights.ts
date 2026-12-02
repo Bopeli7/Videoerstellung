@@ -15,8 +15,8 @@ export type LightPreset = {
 export type LightKey = "day" | "golden" | "night";
 export const LIGHTS: Record<LightKey, LightPreset> = {
   day: {
-    az: 75, el: 48,
-    lit: [1.58, 1.5, 1.33], shade: [0.3, 0.29, 0.36], lift: [0.05, 0.06, 0.11], lambert: 0.35, sideK: 0.84, term: 0.2,
+    az: 75, el: 48, // v3: tiefere Schatten (shade, lift), mehr Kontrast
+    lit: [1.62, 1.52, 1.32], shade: [0.2, 0.19, 0.3], lift: [0.03, 0.035, 0.08], lambert: 0.35, sideK: 0.84, term: 0.2,
     charTint: [1.0, 0.94, 0.92], charShade: 0.86, charGrad: 0.07, bodyGrad: 0.2, sideTint: [0.92, 0.90, 0.96],
     blob: [0.62, 0.58, 0.58], actorShadow: false,
     top: "#3e7fd2", hor: "#b8d0ec", skyCurve: [0.0, 0.5, 0.6], fog: "#b8d0ec", fogNear: 25, fogFar: 300, sunDisc: "#000000",
@@ -57,11 +57,11 @@ export type WorldLook = {
 export const LOOK: Record<LightKey, WorldLook> = {
   day: {
     // depth.md 2.2: horizon #9fb6e6 just above the skyline, upper sky #5e93d9 at ~20 deg (grade: frame top #5997e2)
-    sky: { c: ["#b8d0ec", "#9cbfea", "#6a9fe0", "#4f8cdb", "#3373cc"], e: [0, 3, 8, 16, 40] },
+    sky: { c: ["#a9c6ea", "#86b2e8", "#548fdc", "#3a76d0", "#2257b8"], e: [0, 3, 8, 16, 40] }, // v3: satteres Blau
     water: { near: "#22a7b6", mid: "#167fb2", far: "#1a5596", crest: "#7ddfe8", trough: "#0e4a80", glint: "#ffffff", shade: [0.5, 0.56, 0.72] },
     cloud: { lit: "#fbf8f1", mid: "#e1e5f3", shade: "#c3cbe9" },
     bounce: [0, 0, 0],
-    sat: 1.08,
+    sat: 1.2, // v3: sattere Akzentfarben
   },
   golden: {
     // sunset, not dusk: #ffd08a horizon, peach/orange through ~10 deg, warm rose at 20, muted warm mauve only near the top

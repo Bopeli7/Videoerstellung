@@ -156,8 +156,8 @@ export class GradeEffect extends Effect {
 //   day: mid knot .60 for median Y' ~.57, darks pressed (.1 -> .085), a hint of violet in shadows.
 //   golden: stronger S (darks .1 -> .09, mids .5 -> .54), blue-violet shadow tint, orange highlight tint, heavier vignette.
 export const GRADE_DAY2: GradeParams = {
-  ky: [0, 0.1, 0.28, 0.6, 0.835, 0.945, 1],
-  sat: [1.0, 1.05, 1.0],
+  ky: [0, 0.075, 0.25, 0.57, 0.84, 0.95, 1], // v3: kräftigere S-Kurve (tiefere Schatten)
+  sat: [1.05, 1.12, 1.05],
   tintS: [0.01, 0.002], tintM: [0, 0], tintH: [0.006, 0],
   vig: [0.12, 0.45],
 };

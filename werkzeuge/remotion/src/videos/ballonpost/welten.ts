@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { Batch, boxGeo, quad, V, lam, prop, Kit } from "./build";
 import { ctex, rep, rng, stoneHD, grassHD, brick } from "./paint";
 import { twoTone } from "./shade";
-import { TAU, Mats, gareTex, gareWingTex, glassRoofTex, signTex, envTex, ground, M4, kanone } from "./bauteile";
+import { TAU, Mats, gareTex, gareWingTex, glassRoofTex, signTex, envTex, sackTex, ground, M4, kanone, tafel, tafelTex, kram } from "./bauteile";
 import { Welt, smooth, clamp01, LANDUNG, KUESTE_Z, geo, FLUG, EU_K } from "./szene";
 
 // ---------------- Texturen ----------------
@@ -116,6 +116,9 @@ export const buildWelten = (kit: Kit) => {
   M.boat = lam("boat", () => ({ color: "#8c4a32" }));
   M.grass = lam("grassHD", () => ({ map: grassHD() }));
   M.map = lam("europaMap", () => ({ map: europaTex() }));
+  M.kiste = lam("kiste", () => ({ color: "#a87a4a" })); M.band = lam("eisenband", () => ({ color: "#3d3a40" }));
+  M.fass = lam("fass", () => ({ color: "#8a5a34" })); M.sackK = lam("sackKram", () => ({ map: sackTex() }));
+
   const groups: Partial<Record<Welt, THREE.Group>> = {};
   const grp = (w: Welt) => { const g = new THREE.Group(); g.visible = false; groups[w] = g; return g; };
 
@@ -151,6 +154,9 @@ export const buildWelten = (kit: Kit) => {
       b.add(boxGeo(V(-1.4, 1.1, -2.2), V(1.4, 1.16, 2.2)), M.cloth1, M4(x, 0, z));
       for (const s of [-1, 1]) b.add(boxGeo(V(s * 1.4 - 0.03, 0.3, -2.2), V(s * 1.4 + 0.03, 1.12, 2.2)), M.cloth1, M4(x, 0, z));
     }
+    // v3: Kreidetafel bei den Näherinnen, Kleinkram
+    tafel(b, lam("gagHalle", () => ({ map: tafelTex("halle", ["ABFAHRT: HEUTE", "ZIEL: WOHIN", "DER WIND WILL"]) })), M.wood, -4.6, -55.6, 0, 1.5, 1.0, 0.6);
+    kram(b, M, -13.5, -49, 6, 11); kram(b, M, 2, -48, 5, 12); kram(b, M, 15, -36, 5, 13); kram(b, M, 23, -15.5, 4, 14, 1.0);
     // Wartesaal-Nische (rechts hinten): Schild, Bänke, Seile, Gasleitung zur Hülle
     b.add(quad(V(29.9, 4.4, -27), V(29.9, 4.4, -19), V(29.9, 5.6, -19), V(29.9, 5.6, -27)), lam("signAttente", () => ({ map: signTex("attente", "SALLE D'ATTENTE", 1024, 160) })));
     for (const x of [27.6, 24]) { // Bänke: Sitzbrett, Lehne, Füsse (statt Klotz, der die Matrosen verdeckte)
@@ -179,6 +185,9 @@ export const buildWelten = (kit: Kit) => {
     for (let z = -28; z <= 10; z += 6) { b.add(boxGeo(V(-22, 12.4, z - 0.2), V(22, 12.9, z + 0.2)), M.dark); b.add(boxGeo(V(-0.2, 12.9, z - 0.2), V(0.2, 16, z + 0.2)), M.dark); }
     for (const s of [-1, 1]) b.add(quad(V(s * 22.5, 12.9, s < 0 ? 12 : -30), V(s * 22.5, 12.9, s < 0 ? -30 : 12), V(0, 17, s < 0 ? -30 : 12), V(0, 17, s < 0 ? 12 : -30), 4, 2), lam("kruppRoof", () => ({ color: "#4a4448", side: THREE.DoubleSide })));
     b.add(quad(V(-9, 8.2, -29.9), V(9, 8.2, -29.9), V(9, 11.4, -29.9), V(-9, 11.4, -29.9)), lam("signKrupp", () => ({ map: signTex("krupp", "FRIED. KRUPP", 1024, 200, "#2e2a2c", "#e8c45a") })));
+    // v3: Ziel-Schild hinter dem Tisch, Kleinkram
+    tafel(b, lam("gagKrupp", () => ({ map: tafelTex("krupp", ["ZIEL:", "BALLONE"], 1024, 600, "#efe2c2", "#a8231e", "#3a3436") })), M.wood, 0.5, -9.8, 0, 1.5, 0.9, 1.2);
+    kram(b, M, -4.6, -10.6, 4, 21, 1.1); kram(b, M, 4.5, -13, 6, 22); kram(b, M, -9, -15, 4, 23);
     // Schmiedeofen mit Glut
     b.add(boxGeo(V(-17, 0, -29.5), V(-9, 6, -24)), M.brick);
     b.add(boxGeo(V(-14.5, 4, -24.2), V(-11.5, 5.5, -23.9)), M.dark);
@@ -213,6 +222,9 @@ export const buildWelten = (kit: Kit) => {
     // Wegweiser LIFJELL neben dem Elch
     b.add(boxGeo(V(15.4, 0, -2.6), V(15.6, 2.4, -2.4)), M.wood);
     b.add(quad(V(13.9, 1.7, -2.38), V(16.9, 1.7, -2.38), V(16.9, 2.3, -2.38), V(13.9, 2.3, -2.38)), lam("signLifjell", () => ({ map: signTex("lifjell", "LIFJELL", 512, 110, "#d9b886", "#3a2a20") })));
+    // v3: zweites Schild unter LIFJELL
+    b.add(quad(V(13.9, 1.0, -2.38), V(16.9, 1.0, -2.38), V(16.9, 1.55, -2.38), V(13.9, 1.55, -2.38)), lam("gagTours", () => ({ map: tafelTex("tours", ["TOURS? FALSCHE RICHTUNG."], 1024, 190, "#d9b886", "#3a2a20", "#8a5a34") })));
+    kram(b, M, -5, KUESTE_Z - 1, 4, 31, 1.2);
     // Küste: Felsen, Meer, Fischerboot
     for (let i = 0; i < 26; i++) { const x = -40 + i * 3.4 + (r() - 0.5) * 2, s = 0.5 + r() * 0.8; b.add(new THREE.DodecahedronGeometry(s, 0), M.rock, new THREE.Matrix4().compose(V(x, 0.2, KUESTE_Z + 1.2 + r() * 2), new THREE.Quaternion().setFromEuler(new THREE.Euler(r(), r(), r())), V(1.3, 0.6, 1))); }
     const sea = new THREE.Mesh(new THREE.PlaneGeometry(900, 600).rotateX(-Math.PI / 2).translate(0, -0.35, KUESTE_Z + 300), twoTone(new THREE.MeshLambertMaterial({ color: "#2f5f8a" })));

@@ -39,7 +39,8 @@ Der Skill `/neues-video` führt durch diesen Ablauf.
 ## Feste Regeln
 - **Alle Videos auf Deutsch** (Erzählstimme, Texte, Titel). Gilt auch für Stil-Skills, deren Vorlagen Englisch vorsehen.
 - **Erzählstimme per Sprachausgabe (TTS)**, nicht selbst aufgenommen.
-- **Keine Untertitel** (vorerst).
+- **Untertitel Wort für Wort** (seit 2026-12-02; vorher "keine Untertitel"). Details in `wissen/stil.md`. Gilt auch gegen das "No captions" im Skill `cartoon-3d-short`.
+- **Bildsprache nach `wissen/stil.md` → "Bildsprache"**: Figuren gross und ausdrucksstark, dichte Sets mit deutschen Schrift-Gags, kontrastreiches Licht, ca. alle 2 s ein neues Bild.
 - **Fakten immer recherchieren und mit Quellen im Skript belegen**; Unsicheres nicht behaupten.
 - **Produktion (Rendern) auf dem Rechner des Nutzers**, sobald verbunden; die Cloud nur für Planung und Testbilder.
 

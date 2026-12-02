@@ -4,6 +4,8 @@ Erkenntnisse aus Feedback und abgeschlossenen Videos. Neueste oben.
 Format: `- JJJJ-MM-TT – [Kategorie] Erkenntnis (Anlass)`
 Kategorien: Stil, Inhalt, Technik, Ablauf
 
+- 2026-12-02 – [Stil] Vergleich «Ballonpost» v2 mit einem Referenzvideo im selben Stil: Ton gleichwertig (−15 vs −14 LUFS), aber im Bild klar schwächer: Figuren zu klein und steif in leeren Flächen, Sets karg, Licht flach-pastellig, wenig Effekte, zu wenig Bildwechsel, keine Untertitel. Nutzer: alle Punkte als Regeln übernehmen → `wissen/stil.md` (Bildsprache, Untertitel, Rhythmus).
+- 2026-12-02 – [Ablauf] Für das nächste Video schon im Storyboard pro Szene festlegen: Einstellungsgrösse (nah/halbnah bevorzugt), welche Figuren mit welcher Pose und welchem Requisit, welcher Schrift-Gag im Set. So werden leere Weitwinkel gar nicht erst geplant.
 - 2026-12-02 – [Technik] Vollrender 2K: `--scale=1.3333333333333333` (exakt 4/3) verwenden. Mit `--scale 1.3333` aus der Vorlage bricht Remotion ab (Höhe 2559.94 ist keine ganze Zahl). Auf der Intel-Arc-GPU (`--gl=angle`) dauert der Vollrender von 2'170 Frames nur ~5 Minuten.
 - 2026-12-02 – [Technik] Ton-Pipeline der Vorlage läuft lokal in `werkzeuge/ton/.venv` (numpy, scipy); Skripte pro Projekt in `projekte/<name>/ton/`, Mix ~2 Minuten.
 - 2026-11-28 – [Technik] Stimme «Daniel» (ElevenLabs, eleven_v4) spricht Deutsch nur ~2.3 Wörter/s (90 s für 204 Wörter). Lösung: lokal per `stimme.mjs tempo … 1.25` (atempo, Tonhöhe bleibt) auf ~2.8 Wörter/s, vom Nutzer akzeptiert. Bei der Skriptlänge künftig mit ~2.8 Wörter/s rechnen oder Tempo einplanen.
