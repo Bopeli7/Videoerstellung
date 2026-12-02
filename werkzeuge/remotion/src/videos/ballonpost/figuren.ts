@@ -3,9 +3,9 @@
 // Fernrohr. Gleiche Technik wie cast.ts der Brücke: flache, von der Szene beleuchtete Karten (toon.ts), Zeichnungen im
 // Canvas-Pool, Kontaktschatten am Boden, Reaktionen 0-3 Frames vor ihrem Wort.
 import * as THREE from "three";
-import { Pen, bodyFront, soldier, townsfolk, fxBurst, fxPuff, fxContact, fxShadow, Outfit, Expr, FrontOpts, INK, SKINS } from "./toon";
+import { Pen, bodyFront, soldier, townsfolk, fxBurst, fxPuff, fxContact, fxShadow, elch, KID, Outfit, Expr, FrontOpts, INK, SKINS } from "./toon";
 import type { Place, FxPlace, Stage, CamInfo } from "./cast";
-import { FPS, SHOTS, ballonsAt, KANONE, TOR, LAUNCH, LAGER_R, V3 } from "./szene";
+import { FPS, SHOTS, ballonsAt, KANONE, TOR, LAUNCH, LAGER_R, V3, seedPos, LANDUNG, KUESTE_Z, geo } from "./szene";
 import type { LightKey } from "./lights";
 
 // ---------------- Kostüme ----------------
@@ -21,6 +21,13 @@ const PILOT: Outfit = { jacket: "#6b5a48", pants: "#3b3f52", boots: "#3a2a20", h
 const PILOT2: Outfit = { ...PILOT, jacket: "#4f5a6e", cap: "#7a5a3c", scarf: "#e0b040", skin: SKINS[0], moustache: "#5a3a26" };
 const MINISTER: Outfit = { jacket: "#26222c", pants: "#3a3640", boots: INK, hat: "tophat", buttons: "#8a8a96", moustache: "#2a201a", build: "stout", skin: SKINS[1] };
 const FOLK = [0, 1, 2, 3, 4, 5].map((v) => townsfolk(v));
+const ARBEITER: Outfit = { jacket: "#3f5f8a", pants: "#3b3f52", boots: "#3a2a20", hat: "cap", cap: "#4a4f5c", skin: SKINS[1], moustache: "#4a3426" };
+const FREIWILLIG: Outfit = { jacket: "#8c6a3b", pants: "#3b3f52", boots: "#3a2a20", hat: "cap", cap: "#6b3f2a", skin: SKINS[0] };
+const SCHMIED: Outfit = { jacket: "#6b4a30", pants: "#2e2a2c", boots: INK, hat: "cap", cap: "#2e2a2c", skin: SKINS[3], moustache: "#2a201a", build: "stout" };
+const STRATEGE: Outfit = { ...PREUSSE(0), rifle: false, belt: null, sash: "#c9ccd2", sword: true, moustache: undefined, skin: SKINS[2] }; // glattrasiert
+const INDUSTRIELLER: Outfit = { jacket: "#2a2a30", pants: "#3a3640", boots: INK, hat: "tophat", buttons: "#8a8a96", skin: SKINS[0], moustache: "#d8d2c8" };
+const POSTBOTE_NO: Outfit = { jacket: "#3a4a6a", pants: "#2e3442", boots: "#3a2a20", hat: "fur", cap: "#7a5a3c", buttons: "#d9b24c", scarf: "#c8323a", skin: SKINS[0], moustache: "#c9a46a" };
+const FISCHER: Outfit = { jacket: "#e8b830", pants: "#3b4a5a", boots: "#2e2a2c", hat: "suedwester", skin: SKINS[2], moustache: "#8a6a4a" };
 
 // ---------------- Helfer (wie cast.ts) ----------------
 const hh = (i: number, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -48,6 +55,7 @@ const light2D = (cam: CamInfo) => {
   return Math.round(Math.atan2(sy, sx) / (Math.PI / 4)) * (Math.PI / 4);
 };
 const seedOf = (i: number) => ((i * 5 + 3) % 7) + 1;
+const smooth01 = (x: number) => { const u = Math.max(0, Math.min(1, x)); return u * u * (3 - 2 * u); };
 
 /** eine Figur (Vorderansicht, dreht sich zur Kamera), Zeichnung nach Entfernung aufgelöst */
 const person = (cam: CamInfo, i: number, o: Outfit, okey: string, x: number, y: number, z: number, fo: FrontOpts, scale = 1): Place => {
@@ -90,6 +98,25 @@ const korb = (out: Stage, cam: CamInfo, t: number, base: V3, crew: Crew[], seed:
   });
 };
 const basketOf = (b: { pos: V3 }): V3 => [b.pos[0], b.pos[1] - 7.5, b.pos[2]];
+
+// ---------------- Effekte der neuen Welten ----------------
+/** Pusteblumen-Samen: Stiel mit Schirmchen (Karte 160 x 200) */
+const fxSeed = (p: Pen) => {
+  p.stroke([[80, 190], [80, 70]], 4, "#8f8a7a");
+  p.dot(80, 192, 7, "#6b5a3a");
+  for (let i = 0; i < 11; i++) { const a = Math.PI * (1.05 + (i / 10) * 0.9); p.stroke([[80, 70], [80 + 70 * Math.cos(a), 70 + 55 * Math.sin(a)]], 2.2, "#ffffff"); p.dot(80 + 70 * Math.cos(a), 70 + 55 * Math.sin(a), 3, "#ffffff"); }
+};
+/** Windpfeil auf der Karte (flach), zeigt in Kartenrichtung Norden */
+const fxPfeil = (p: Pen) => {
+  p.poly([[100, 20], [170, 110], [125, 110], [125, 280], [75, 280], [75, 110], [30, 110]], "#f4f1e8", 10);
+};
+const fxTropfen = (p: Pen) => p.poly([[50, 10], [78, 70], [50, 96], [22, 70]], "#9fd4ff", 6);
+/** Elch als Karte (Hufe auf dem Boden), Blinzeln und Kauen */
+const moose = (out: Stage, cam: CamInfo, t: number, x: number, z: number) => {
+  const d = cam.pos.distanceTo(tmp.set(x, 1.5, z)), [w, h, k] = tier(d / 1.5), lid = lidAt(t, 77), chew = q(Math.max(0, Math.sin(t * 6)), 10);
+  out.places.push({ key: `elch|${lid}|${chew}|${q(light2D(cam))}`, x, y: 0, z, scale: 1.55, draw: (p: Pen) => elch(p, light2D(cam), lid, chew), size: [w, h, k] });
+  blob(out, x, 0, z, 2.2);
+};
 
 // ---------------- Szenen ----------------
 const F = (f: number) => f / FPS;
@@ -191,6 +218,87 @@ export const figurenParis = (id: number, t: number, cam: CamInfo, sun: THREE.Vec
     case 17:
       bl.forEach((b, k) => korb(out, cam, t, basketOf(b), [{ o: k % 2 ? PILOT2 : PILOT, okey: k % 2 ? "pil2" : "pil", expr: "grin" }], 17 + k));
       break;
+    case 3: { // Bahnhofshalle: Arbeiter auf der Leiter zieht das Banner herunter, Näherinnen auf den Stoffbahnen
+      const up = f < 376 - 2;
+      out.places.push(person(cam, 40, ARBEITER, "arb", -1.1, 5.6, -11.2, { expr: up ? "neutral" : "grin", wave: up ? 1 : q(0.6 + 0.4 * Math.sin(t * 5), 20), blink: lidAt(t, 40) }));
+      for (let i = 0; i < 5; i++) {
+        const x = -12 + i * 5 + hh(i, 4) * 1.5, z = -52 - hh(i, 5) * 8;
+        out.places.push(person(cam, 41 + i, FOLK[(i * 3 + 1) % 6], `f${(i * 3 + 1) % 6}`, x, 0.05, z, { mode: "sit", expr: "neutral", blink: lidAt(t, 41 + i) }));
+      }
+      break;
+    }
+    case 4: { // Matrosen flechten im Wartesaal Seile, ein Gasarbeiter, der nervöse Freiwillige
+      const zs = [-18.6, -21.0, -23.4, -25.8];
+      zs.forEach((z, i) => out.places.push(person(cam, 50 + i, MATROSE(i), `m${i % 4}`, 27.35, 1.18, z, { mode: "sit", expr: i === 2 ? "whistle" : i % 2 ? "stern" : "neutral", blink: i === 2 ? 0 : lidAt(t, 50 + i) })));
+      out.places.push(person(cam, 55, ARBEITER, "arb", 19.5, 0, -42.5, { expr: "smile", blink: lidAt(t, 55) }));
+      blob(out, 19.5, 0, -42.5);
+      const pil = F(549) - LEAD;
+      out.places.push(person(cam, 56, FREIWILLIG, "frei", 14.2, 0, -31.6, { expr: t < pil ? "nervous" : "shock", blink: lidAt(t, 56) }));
+      blob(out, 14.2, 0, -31.6);
+      break;
+    }
+    case 8: { // Werkhalle: der Stratege zeigt auf den Plan, der Schmied schlägt auf "bauen", die Kanone rollt herein
+      const ok = t >= F(1006) - LEAD;
+      out.places.push(person(cam, 60, STRATEGE, "strat", 0.9, 0, -8.2, { expr: ok ? "smile" : "stern", prop: ok ? null : "point", blink: lidAt(t, 60) }));
+      out.places.push(person(cam, 61, INDUSTRIELLER, "ind", -1.5, 0, -8.0, { expr: ok ? "grin" : "neutral", blink: lidAt(t, 61) }));
+      blob(out, 0.9, 0, -8.2); blob(out, -1.5, 0, -8.0);
+      const hit = F(985), n = (t - hit) * FPS, kk = n >= -11 && n < -7 ? 1 - smooth01((n + 11) / 4) : n >= -7 && n < 0 ? 0 : 1;
+      out.places.push(person(cam, 62, SCHMIED, "schm", -7.35, 0, -12.1, { expr: n > 0 && n < 12 ? "grin" : "stern", prop: ["hammer", q(kk, 30)], blink: lidAt(t, 62) }));
+      blob(out, -7.35, 0, -12.1, 1.1);
+      flash(out, -6.35, 1.05, -12.0, (t - hit) / (5 / FPS), 1.0);
+      break;
+    }
+    case 13: { // Norwegen: nach der Landung sitzen die Piloten benommen im Schnee; der Elch schaut zu
+      if (t > F(1418)) for (const [k, dx, dz] of [[0, 2.6, 3.2], [1, 4.2, 1.6]] as const) {
+        const x = LANDUNG[0] + dx, z = LANDUNG[2] + dz;
+        out.places.push(person(cam, 70 + k, k ? PILOT2 : PILOT, k ? "pil2" : "pil", x, 0, z, { mode: "sit", expr: "dazed", blink: lidAt(t, 70 + k) }));
+        blob(out, x, 0, z);
+      }
+      moose(out, cam, t, 13, -1);
+      break;
+    }
+    case 14: { // Europa-Karte: Windpfeile ziehen nach Norden
+      for (let i = 0; i < 12; i++) {
+        const lon = -2 + (i % 4) * 3.2 + (i > 7 ? 1 : 0), lat0 = 47 + Math.floor(i / 4) * 3.4, lat = lat0 + ((t * 1.8 + i * 0.37) % 3.4);
+        const [x, z] = geo(lon, lat), a = ((t * 1.8 + i * 0.37) % 3.4) / 3.4, k = Math.min(1, a * 4, (1 - a) * 4);
+        if (k <= 0.05) continue;
+        out.fx.push({ key: "pfeil", cw: 200, ch: 300, draw: fxPfeil, x, y: 1.2, z, w: 22 * k, h: 33 * k, flat: true, rot: 0.25 });
+      }
+      break;
+    }
+    case 15: case 16: { // Wiese: das Kind pustet ("losfliegt"), die Samen fliegen, der Wind trägt sie quer weg
+      const blow = F(1632) - LEAD, rest = t < blow ? 1 : Math.max(0.12, 1 - (t - blow) / 0.5);
+      if (id === 15) {
+        const expr: Expr = t < blow ? "smile" : t < blow + 0.9 ? "whistle" : "grin";
+        out.places.push(person(cam, 80, KID, "kid", 0, 0, 0, { expr, prop: ["dandelion", q(rest, 20)], blink: expr === "whistle" ? 0 : lidAt(t, 80) }, 0.72));
+        blob(out, 0, 0, 0, 0.72);
+      }
+      if (t >= blow) for (let i = 0; i < 18; i++) {
+        if (id === 16 && i === 0 && (bl[0]?.scale ?? 1) > 0.06) continue; // der vorderste Samen ist jetzt der Ballon
+        const [x, y, z] = seedPos(i, t);
+        out.fx.push({ key: "seed", cw: 160, ch: 200, draw: fxSeed, x, y, z, w: 0.075, h: 0.094, rot: 0.3 * Math.sin(t * 3 + i) });
+      }
+      if (id === 16) bl.forEach((b) => { if ((b.scale ?? 1) > 0.5) korb(out, cam, t, basketOf(b), [{ o: PILOT, okey: "pil", expr: "grin" }], 16); });
+      break;
+    }
+    case 18: { // Briefträger stapft mit dem Sack durch den Schnee auf die Kamera zu
+      const u = t - F(1976), x = -2.2 + 0.35 * u, z = 13 + 1.1 * u;
+      out.places.push(person(cam, 90, POSTBOTE_NO, "post", x, 0, z, { mode: "stroll", phase: q((u * 0.9) % 1, 40), expr: t < F(2039) - LEAD ? "smile" : "grin", prop: "sack", blink: lidAt(t, 90) }));
+      blob(out, x, 0, z);
+      break;
+    }
+    case 19: { // Fischer zieht den nassen Sack aus dem Meer und gibt ihn dem Briefträger ("Meer", 2125)
+      const give = t >= F(2125) - LEAD;
+      out.places.push(person(cam, 91, FISCHER, "fisch", 1.4, 0, KUESTE_Z - 0.4, { expr: "grin", prop: give ? null : "sack", wave: give ? q(Math.sin(t * 7), 20) : undefined, blink: lidAt(t, 91) }));
+      out.places.push(person(cam, 90, POSTBOTE_NO, "post", -0.3, 0, KUESTE_Z - 1.4, { expr: give ? "relief_open" : "smile", prop: give ? "sack" : null, blink: lidAt(t, 90) }));
+      blob(out, 1.4, 0, KUESTE_Z - 0.4); blob(out, -0.3, 0, KUESTE_Z - 1.4);
+      const sx = give ? -0.3 : 1.4, sz = give ? KUESTE_Z - 1.4 : KUESTE_Z - 0.4;
+      for (let i = 0; i < 4; i++) { // Tropfen vom nassen Sack
+        const u = ((t * 1.6 + i * 0.27) % 1);
+        out.fx.push({ key: "tropfen", cw: 100, ch: 100, draw: fxTropfen, x: sx + cam.right.x * (0.35 + 0.12 * (i % 2)), y: 1.45 - 1.3 * u * u, z: sz + cam.right.z * (0.35 + 0.12 * (i % 2)), w: 0.07, h: 0.07 });
+      }
+      break;
+    }
   }
   return out;
 };

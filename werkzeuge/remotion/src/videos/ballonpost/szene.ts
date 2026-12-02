@@ -24,8 +24,10 @@ export const KANONE: V3 = [6, 0, 338]; // Krupp-Ballonkanone im Lager vor dem To
 export const LAGER_R = 335;
 
 // ---------------- Szenen ----------------
-export type ShotDef = { id: number; a: number; b: number; light: Light; welt: Welt; fogNear?: number; fogFar?: number };
-export const SHOTS: ShotDef[] = PLAN.map((s) => ({ id: s.id, a: s.a, b: s.b, light: s.light, welt: s.welt, ...(s.id === 2 ? { fogNear: 650, fogFar: 2000 } : s.id === 17 ? { fogNear: 120, fogFar: 800 } : {}) }));
+export type ShotDef = { id: number; a: number; b: number; light: Light; welt: Welt; fogNear?: number; fogFar?: number; sunAz?: number; sunEl?: number };
+// Karte (14) und Schnee (Norwegen) bei Tageslicht: im Abendlicht wurden Karte und Schnee orange
+const SONNE: Record<number, { sunAz: number; sunEl: number }> = { 13: { sunAz: 115, sunEl: 15 }, 18: { sunAz: 120, sunEl: 15 }, 19: { sunAz: 110, sunEl: 13 } }; // Schnee seitlich statt im Gegenlicht
+export const SHOTS: ShotDef[] = PLAN.map((s) => ({ id: s.id, a: s.a, b: s.b, light: s.id === 14 || s.welt === "norwegen" ? "day" as Light : s.light, welt: s.welt, ...SONNE[s.id], ...(s.id === 2 ? { fogNear: 650, fogFar: 2000 } : s.id === 17 ? { fogNear: 120, fogFar: 800 } : s.id === 14 ? { fogNear: 700, fogFar: 2400 } : {}) }));
 export const XFADE = PLAN_XFADE;
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
@@ -43,8 +45,33 @@ const beat = (shot: number, wort: string) => {
   return b.f;
 };
 
+// ---------------- Norwegen, Wiese, Europa: gemeinsame Grössen ----------------
+/** Landeplatz der "Ville d'Orléans" in Norwegen (Welt norwegen) und die Küste */
+export const LANDUNG: V3 = [-3, 0, 0];
+export const KUESTE_Z = 40;
+/** Pusteblume: Kopf in der Hand des Kindes (Welt wiese, Kind bei 0/0/0) */
+export const BLUME: V3 = [0.32, 1.32, 0.12];
+const T0_BLASEN = 1640 / 30, T0_WIND = 1697 / 30;
+/** Flug eines Pusteblumen-Samens i: erst nach vorn oben gepustet, ab "wo sie landet" quer vom Wind weggetragen */
+export const seedPos = (i: number, t: number): V3 => {
+  const u = Math.max(0, t - T0_BLASEN - (i % 5) * 0.05);
+  const a = (i * 2.39996) % (Math.PI * 2), sp = 0.35 + 0.25 * ((i * 7) % 5) / 5;
+  const w = Math.max(0, t - T0_WIND), wind = 1.6 * w * w + 0.6 * w;
+  return [BLUME[0] + Math.cos(a) * sp * u * 0.6 + wind * (0.8 + 0.1 * (i % 3)), BLUME[1] + 0.32 * u + 0.25 * Math.sin(a) * u + 0.6 * w, BLUME[2] + 0.45 * u + Math.sin(a) * 0.2 * u - 0.3 * w];
+};
+/** Europa-Karte: Grad -> Welt (Nord = -z), Massstab K Meter pro Breitengrad, Mitte 7.5 E / 52.5 N */
+export const EU_K = 30;
+export const geo = (lon: number, lat: number): [number, number] => [(lon - 7.5) * 0.616 * EU_K, -(lat - 52.5) * EU_K];
+/** tatsächlicher Flug der "Ville d'Orléans": Paris -> Nordsee -> Telemark */
+export const FLUG: [number, number][] = [[2.35, 48.85], [2.9, 50.6], [4.2, 53.0], [6.2, 56.0], [8.1, 58.3], [9.0, 59.5]];
+export const flugAt = (u: number): [number, number] => {
+  const x = Math.max(0, Math.min(0.999, u)) * (FLUG.length - 1), i = Math.floor(x), k = x - i;
+  return [FLUG[i][0] + (FLUG[i + 1][0] - FLUG[i][0]) * k, FLUG[i][1] + (FLUG[i + 1][1] - FLUG[i][1]) * k];
+};
+
 // ---------------- Ballone ----------------
-export type Ballon = { pos: V3; name?: string; sway: number; sacks: number; seed: number };
+/** tilt = Kippen um die Blickachse (rad), squash = Hülle fällt zusammen (0..1), scale = Grösse (Morph Samen -> Ballon) */
+export type Ballon = { pos: V3; name?: string; sway: number; sacks: number; seed: number; tilt?: number; squash?: number; scale?: number };
 const BUOY = (t: number, t0: number, rate = 2.2, ease = 1.6) => { const x = Math.max(0, t - t0); return x < ease ? (rate * x * x) / (2 * ease) : rate * (x - ease / 2); };
 /** Position der Ballone in Szene id zur Zeit t (Sekunden, Videozeit) */
 export const ballonsAt = (id: number, t: number): Ballon[] => {
@@ -81,6 +108,24 @@ export const ballonsAt = (id: number, t: number): Ballon[] => {
       }
       return out;
     }
+    case 13: { // Norwegen: der Ballon schleift heran, setzt auf "landet" auf, kippt und fällt zusammen
+      const t0 = T(1376), tl = T(1415) - 0.03, u = clamp01((t - t0) / (tl - t0));
+      const x = LANDUNG[0] - 46 * (1 - u) ** 1.3, y = 7.5 + 26 * (1 - u) ** 2 + (t < tl ? 0.6 * Math.sin(t * 9) * (1 - u) : 0);
+      const k = Math.max(0, t - tl);
+      return [{ pos: [x + 2.2 * easeOut(k / 0.8), y, LANDUNG[2]], name: "VILLE D'ORLÉANS", sway: 0.8, sacks: 3, seed: 12, tilt: -1.25 * easeOut(k / 0.7), squash: 0.65 * easeOut(k / 2.2) }];
+    }
+    case 14: { // Europa-Karte: der Ballon zieht von Paris über die Nordsee nach Norwegen
+      const [lo, la] = flugAt((t - T(1482)) / ((1555 - 1482) / FPS));
+      const [x, z] = geo(lo, la);
+      return [{ pos: [x, 40, z], sway: 0.2, sacks: 2, seed: 12, scale: 5 }];
+    }
+    case 16: { // der vorderste Samen wird zum Ballon: wächst um seinen Hüllenmittelpunkt
+      const P = seedPos(0, t), s = 0.025 + 0.975 * smooth((t - T(1726)) / 1.6);
+      const drift = Math.max(0, t - T(1726) - 1.2);
+      return [{ pos: [P[0] + 1.5 * drift, P[1] + 7.5 + 2.6 * s + 2.2 * drift, P[2]], sway: 0.4, sacks: 4, seed: 1, scale: s }]; // Hüllenmitte = Samen, solange klein
+    }
+    case 18: case 19: // der zusammengefallene Ballon liegt im Schnee
+      return id === 18 ? [{ pos: [LANDUNG[0] + 2.2, 7.5, LANDUNG[2]], name: "VILLE D'ORLÉANS", sway: 0, sacks: 0, seed: 12, tilt: -1.25, squash: 0.65 }] : [];
     default:
       return [];
   }
@@ -127,7 +172,7 @@ const S1b = (f: number) => { const b = B(1, f); return dolly(add(b, [14, -26, 22
 const S1c = (f: number) => dolly([KANONE[0] - 3.4, 1.6, KANONE[2] + 4.2], [KANONE[0] + 0.6, 3.4, KANONE[2] - 2.5], pushK(f, 92, 0.003, 0.007, 20), { fov: 40, roll: 0.035 });
 // Szene 2: Luftbild über die Dächer -> Rückfahrt bis zum Belagerungsring -> am Tor
 const S2a = (f: number) => zoom([-38, 62, -10], [6, 6, 150], 44, pushK(f, 123, 0.0015));
-const S2b = (f: number) => zoom([-60, 520, -380], [0, 0, 150], 46, pushK(f, 186, 0.001));
+const S2b = (f: number) => zoom([-60, 600, -60], [0, 0, 220], 46, pushK(f, 186, 0.001)); // steil von oben: das Hallendach bleibt hinter der Kamera
 const S2c = (f: number) => dolly([9, 1.7, TOR[2] - 48], [0, 5.5, TOR[2]], pushK(f, 246, 0.0022), { fov: 44 });
 // Szene 5: Platz vor der Gare du Nord, Kamera steigt mit dem ersten Ballon; die anderen steigen ins Bild
 const S5a = (f: number) => { const y = B(5, f)[1]; return dolly([16, 2.2 + 0.55 * (y - 7.5), 30], [0, 4 + 0.85 * (y - 7.5), -18], pushK(f, 574, 0.0018), { fov: 46 }); };
@@ -149,8 +194,38 @@ const S12b = (f: number) => { const k = korb(B(12, f)); return dolly(add(k, [5, 
 // Szene 17: golden, Kran über die Dächer, viele Ballone
 const S17a = (f: number) => dolly([-30, 22, 70], [0, 40, -20], pushK(f, 1834, 0.0015), { fov: 46 });
 const S17b = (f: number) => dolly([-55, 120, 150], [0, 50, -20], pushK(f, 1860, 0.001), { fov: 48 });
-// Platzhalter für Welten, die noch nicht gebaut sind: weiter Blick über Paris
-const PH = (f: number) => zoom([40, 60, 120], [0, 15, -20], 44, pushK(f, 0, 0.001));
+// Szene 3-4: Bahnhofshalle (Welt bahnhof, Front bei z = 0, Halle nach -z)
+const S3a = (f: number) => dolly([10, 6, -3], [0, 4, -50], pushK(f, 320, 0.0018), { fov: 50 });
+const S3b = (f: number) => dolly([0.6, 6.2, -1.0], [-3.7, 7.8, -12], pushK(f, 362, 0.0025, 0.006, 30), { fov: 46, roll: -0.03 }); // Banner + Arbeiter auf der Leiter
+const S4a = (f: number) => dolly([21.6, 2.7, -13.5], [26, 1.9, -22.5], pushK(f, 411, 0.0025), { fov: 42 }); // auf dem Bahnsteig, Säule links ausser Bild
+const S4b = (f: number) => dolly([17, 3.2, -26], [6, 4.5, -40], pushK(f, 461, 0.002), { fov: 48, roll: 0.03 });
+const S4c = (f: number) => dolly([17.4, 1.75, -27.6], [14.2, 1.6, -31.6], pushK(f, 518, 0.0022, 0.007, 30), { fov: 36, roll: -0.03 });
+// Szene 8: Werkhalle Krupp (Welt krupp)
+const S8a = (f: number) => dolly([3.2, 2.5, 1.2], [0.4, 1.4, -6.6], pushK(f, 924, 0.0025), { fov: 40 });
+const S8b = (f: number) => dolly([-4.2, 1.35, -8.9], [-6.4, 1.1, -12.3], pushK(f, 983, 0.003), { fov: 38, roll: 0.03 });
+const S8c = (f: number) => dolly([-2.5, 1.7, 4.5], [5, 1.6, -10], pushK(f, 1004, 0.002, 0.007, 30), { fov: 44 });
+// Szene 13: Norwegen, Landung im Schnee, dann der Elch
+const S13a = (f: number) => dolly([16, 2.6, 22], [-12, 7, 0], pushK(f, 1376, 0.0018), { fov: 48 });
+const S13b = (f: number) => dolly([9, 1.9, 12], [-1.5, 2.6, 0], pushK(f, 1413, 0.0025), { fov: 46, roll: 0.04 });
+const S13c = (f: number) => dolly([9, 1.8, 12], [13, 1.7, -1], pushK(f, 1450, 0.002), { fov: 42, roll: -0.02 });
+// Szene 14: Europa-Karte von Süden, hoch über Frankreich
+const S14a = (f: number) => dolly([-70, 430, 380], [-30, 0, -60], pushK(f, 1482, 0.0012), { fov: 50 });
+// Szene 15-16: Wiese, Kind mit Pusteblume; dann einem Samen nach, der zum Ballon wird
+const S15a = (f: number) => dolly([2.3, 1.25, 4.4], [0, 1.0, 0], pushK(f, 1555, 0.0022), { fov: 40 });
+const S15b = (f: number) => dolly([1.15, 1.15, 2.3], [0.15, 1.15, 0], pushK(f, 1630, 0.003), { fov: 34 });
+const S15c = (f: number) => { const P = seedPos(0, T(f)); return { pos: add(P, [-1.2, -0.15, 2.2]), look: P, fov: 38, roll: 0.03 }; };
+const S16a = (f: number) => {
+  const P = seedPos(0, T(f)), u = smooth((f - 1726) / 50), b = ballonsAt(16, T(f))[0], s = b.scale ?? 1;
+  const C: V3 = [b.pos[0], b.pos[1] - 7.5 + 15.4 * s, b.pos[2]]; // Hüllenmitte (Korbboden + 15.4 m x Grösse)
+  const look: V3 = [P[0] + (C[0] - P[0]) * u, P[1] + (C[1] - P[1]) * u, P[2] + (C[2] - P[2]) * u];
+  return { pos: add(look, [-1.2 - 22 * u, -0.15 - 6 * u, 2.2 + 30 * u]), look, fov: 38 + 6 * u, roll: 0.03 * (1 - u) };
+};
+const S16b = (f: number) => { const b = ballonsAt(16, T(f))[0]; const k = korb(b.pos); return dolly(add(k, [6, 1.5, 9]), add(k, [0, 0.4, 0]), pushK(f, 1791, 0.0025), { fov: 40 }); };
+// Szene 18-19: Briefträger im Schnee, Fischer an der Küste
+const S18a = (f: number) => dolly([2.0, 1.6, 22], [-1.2, 1.3, 13.5], pushK(f, 1976, 0.0022), { fov: 40 });
+const S18b = (f: number) => dolly([1.2, 1.45, 19.5], [-0.8, 1.2, 15.5], pushK(f, 2039, 0.003), { fov: 36 });
+const S19a = (f: number) => dolly([5.2, 1.8, 30.8], [0.5, 1.2, 39.4], pushK(f, 2066, 0.0022), { fov: 46 });
+const S19b = (f: number) => dolly([4.0, 1.6, 33.6], [0.5, 1.3, 39.0], pushK(f, 2123, 0.0025), { fov: 42, roll: -0.03 });
 
 const CAMS: Record<number, Key[]> = {
   1: [{ f: 0, s: S1a }, { f: beat(1, "Welt"), cut: true, s: S1b }, { f: beat(1, "abzuschiessen"), cut: true, s: S1c }],
@@ -163,8 +238,16 @@ const CAMS: Record<number, Key[]> = {
   11: [{ f: 1173, s: S11a }],
   12: [{ f: 1265, s: S12a }, { f: beat(12, "vier"), dur: 30, s: S12b }],
   17: [{ f: 1834, s: S17a }, { f: beat(17, "sechsundsechzig"), dur: 40, s: S17b }],
+  3: [{ f: 320, s: S3a }, { f: beat(3, "Ballonfabriken"), dur: 28, s: S3b }],
+  4: [{ f: 411, s: S4a }, { f: beat(4, "Gaswerke"), cut: true, s: S4b }, { f: beat(4, "wer sich traut"), cut: true, s: S4c }],
+  8: [{ f: 924, s: S8a }, { f: beat(8, "bauen"), cut: true, s: S8b }, { f: beat(8, "Nur"), cut: true, s: S8c }],
+  13: [{ f: 1376, s: S13a }, { f: beat(13, "landet"), cut: true, s: S13b }, { f: beat(13, "In Norwegen"), dur: 24, s: S13c }],
+  14: [{ f: 1482, s: S14a }],
+  15: [{ f: 1555, s: S15a }, { f: beat(15, "wann sie"), cut: true, s: S15b }, { f: beat(15, "wo sie"), dur: 30, s: S15c }],
+  16: [{ f: 1726, s: S16a }, { f: beat(16, "nur mit"), dur: 28, s: S16b }],
+  18: [{ f: 1976, s: S18a }, { f: beat(18, "zugestellt"), dur: 24, s: S18b }],
+  19: [{ f: 2066, s: S19a }, { f: beat(19, "Meer"), dur: 30, s: S19b }],
 };
-for (const s of SHOTS) if (!CAMS[s.id]) CAMS[s.id] = [{ f: s.a, s: PH }];
 
 const KICKS = PLAN_KICKS;
 export const kickAt = (t: number) => {
@@ -202,6 +285,15 @@ export const DOF: Dof[] = [
   { f: 1265, cInf: 0 },
   { f: 1336, dur: 30, cInf: 10, focus: (f) => korb(B(12, f)) },
   { f: 1376, cInf: 0 },
+  { f: 1450, dur: 24, cInf: 7, focus: () => [13, 1.7, -1] }, // Elch
+  { f: 1482, cInf: 0 },
+  { f: 1555, cInf: 9, focus: () => [0, 1.2, 0] }, // Kind
+  { f: 1630, cInf: 13, focus: () => [0.15, 1.2, 0] },
+  { f: 1697, cInf: 10, focus: (f) => seedPos(0, T(f)) },
+  { f: 1726, cInf: 10, focus: (f) => seedPos(0, T(f)) },
+  { f: 1760, dur: 20, cInf: 0 },
+  { f: 1976, cInf: 9, focus: (f) => [-2.2 + 0.35 * (T(f) - T(1976)), 1.5, 13 + 1.1 * (T(f) - T(1976))] }, // Briefträger
+  { f: 2066, cInf: 9, focus: () => [1.2, 1.4, 39.8] }, // Fischer
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;

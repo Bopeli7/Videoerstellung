@@ -27,3 +27,7 @@ __pycache__/
 werkzeuge/remotion/out/
 # Local secrets written by `elevenlabs onboard`
 /.env
+
+# Ton: Zwischenstände
+projekte/*/ton/_cache/
+projekte/*/ton/__pycache__/
