@@ -17,7 +17,7 @@ const dir = fs.existsSync(path.resolve(arg || "")) && arg ? path.resolve(arg) : 
 
 const norm = (s) => s.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
 const md = fs.readFileSync(path.join(dir, "skript.md"), "utf8");
-const sentences = md.split(/^## Sprechertext\s*$/m)[1].split(/^## /m)[0].split(/\r?\n/)
+const sentences = md.split(/^## Sprechertext\b.*$/m)[1].split(/^## /m)[0].split(/\r?\n/)
   .map((l) => l.match(/^\s*\d+\.\s+(.*\S)\s*$/)?.[1]).filter(Boolean)
   .map((l) => l.replace(/[«»„“”]/g, "").split(/\s+/).map(norm).filter(Boolean));
 const words = JSON.parse(fs.readFileSync(path.join(dir, "stimme", "words.json"), "utf8"));

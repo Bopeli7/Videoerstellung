@@ -64,7 +64,7 @@ const person = (cam: CamInfo, i: number, o: Outfit, okey: string, x: number, y: 
   const f2: FrontOpts = { mode: "stand", ...fo, light: light2D(cam), seed: seedOf(i) };
   return { key: `F|${okey}|${fkey(f2)}`, x, y, z, scale, draw: (p: Pen) => bodyFront(p, o, f2), size: [w, h, k] };
 };
-const CONTACT: Record<LightKey, string> = { day: "#5a5c78", golden: "#6a5a78", night: "#3a3e5a" };
+const CONTACT: Record<LightKey, string> = { day: "#5a5c78", golden: "#6a5a78", night: "#3a3e5a", hellnacht: "#4a4e6a" };
 const blob = (out: Stage, x: number, y: number, z: number, sc = 1) => {
   const hl = Math.hypot(SUN.x, SUN.z) || 1, ox = -SUN.x / hl, oz = -SUN.z / hl, rot = Math.atan2(-ox, -oz);
   if (LNAME === "day") {

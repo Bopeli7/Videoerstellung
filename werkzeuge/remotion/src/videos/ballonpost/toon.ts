@@ -20,6 +20,8 @@ export type Outfit = {
   build?: Build;
   /** Ballonpost: Querstreifen auf dem Oberteil (Matrosen), Hutband (Képi), Umhängetasche, Halstuch */
   stripes?: string; band?: string; bag?: string; scarf?: string;
+  /** Tunguska: Vollbart, Brille */
+  bart?: string; brille?: boolean;
 };
 type P2 = [number, number];
 
@@ -450,6 +452,24 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.ell(bx, by + 0.035 * HH, 0.47 * W, 0.03 * HH, "#f2efe6", 1.5 * u, 0, 360, deg);
     const [qx, qy] = R([[cx, crown - 0.06 * HH]])[0];
     p.ell(qx, qy, 10 * u, 9 * u, "#d23a3a", 2.5 * u);
+  } else if (o.hat === "melone") { // Melone: runde Kuppel, schmale gebogene Krempe
+    const col = o.cap ?? "#26242c", deg = (a * 180) / Math.PI, [bx, by] = R([[cx, crown + 0.2 * HH]])[0];
+    p.ell(bx, by - 0.02 * HH, 0.39 * W, 0.36 * HH, col, ow, 180, 360, deg);
+    p.ell(bx, by + 0.015 * HH, 0.5 * W, 0.06 * HH, shade(col, 0.85), ow, 0, 360, deg);
+    p.stroke(R([[cx - 0.37 * W, by - 0.07 * HH], [cx + 0.37 * W, by - 0.07 * HH]]), 0.05 * HH, "#3a3440");
+  } else if (o.hat === "tropenhelm") { // Tropenhelm: hohe Kuppel, breite Krempe, Band
+    const col = o.cap ?? "#d8c89a", deg = (a * 180) / Math.PI, [bx, by] = R([[cx, crown + 0.24 * HH]])[0];
+    p.ell(bx, by + 0.02 * HH, 0.62 * W, 0.09 * HH, shade(col, 0.85), ow, 0, 360, deg);
+    p.shadedFill(R(ellPts(cx, crown + 0.22 * HH, 0.42 * W, 0.46 * HH, 180, 360)), col, shade(col, 0.75), light, 0.42 * W, 0.4);
+    p.poly(R(ellPts(cx, crown + 0.22 * HH, 0.42 * W, 0.46 * HH, 180, 360)), null, ow);
+    p.stroke(R([[cx - 0.41 * W, crown + 0.14 * HH], [cx + 0.41 * W, crown + 0.14 * HH]]), 0.07 * HH, "#7a6a48");
+    const [tx, ty] = R([[cx, crown - 0.24 * HH]])[0]; p.ell(tx, ty, 6 * u, 5 * u, shade(col, 0.8), 2 * u);
+  } else if (o.hat === "kopftuch") { // Kopftuch: über den Kopf gelegt, unter dem Kinn gebunden
+    const col = o.cap ?? "#b8443a", deg = (a * 180) / Math.PI;
+    p.shadedFill(R(ellPts(cx, hc - 0.05 * HH, 0.56 * W, 0.58 * HH, 160, 380)), col, shade(col, 0.75), light, 0.56 * W, 0.4);
+    p.poly(R(ellPts(cx, hc - 0.05 * HH, 0.56 * W, 0.58 * HH, 160, 380)), null, ow);
+    for (let i = 0; i < 5; i++) { const [dx, dy] = R([[cx - 0.3 * W + i * 0.15 * W, crown + 0.12 * HH + (i % 2) * 0.08 * HH]])[0]; p.ell(dx, dy, 4 * u, 4 * u, "#f0d68a", 0, 0, 360, deg); }
+    const [kx, ky] = R([[cx + 0.1 * W, hc + 0.56 * HH]])[0]; p.poly([[kx - 8 * u, ky - 4 * u], [kx + 14 * u, ky + 10 * u], [kx + 4 * u, ky + 14 * u]], col, 2 * u);
   } else if (o.hat === "fur") { // norwegische Pelzmütze mit Ohrenklappen
     const col = o.cap ?? "#7a5a3c", deg = (a * 180) / Math.PI;
     for (const sx of [-1, 1]) { const [ex, ey] = R([[cx + sx * 0.47 * W, hc + 0.05 * HH]])[0]; p.ell(ex, ey, 0.1 * W, 0.2 * HH, col, ow, 0, 360, deg); }
@@ -478,7 +498,9 @@ export type Prop = null | "icecream" | "shako" | ["hammer", number]
   /** Ballonpost: Gewehr im Anschlag nach oben, Fernrohr am Auge, Karte (1 = verkehrt herum), Zylinder gelüftet, Brief */
   | "aim" | "telescope" | ["map", number] | "hatup" | "letter"
   /** Postsack über der Schulter, Zeigen nach unten rechts, Pusteblume (Anteil der Samen, die noch dran sind) */
-  | "sack" | "point" | ["dandelion", number];
+  | "sack" | "point" | ["dandelion", number]
+  /** Tunguska: Zeitung (Index der Schlagzeile), Fernglas, Schaufel, Notizbuch (Index), Teetasse, Kiste auf der Schulter */
+  | ["zeitung", number] | "fernglas" | "schaufel" | ["notiz", number] | "tasse" | "kiste";
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -566,6 +588,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const A0: P2 = [tcx + 0.62 * T.a, chin + 0.32 * HH], A1: P2 = [tcx - 0.95 * T.a - 38 * u, Math.max(18, crown - 0.62 * HH)];
   const isMap = Array.isArray(prop) && prop[0] === "map";
   const isBlume = Array.isArray(prop) && prop[0] === "dandelion";
+  const isZeitung = Array.isArray(prop) && prop[0] === "zeitung", isNotiz = Array.isArray(prop) && prop[0] === "notiz";
   type Arm = { pts: [P2, P2, P2]; front: boolean };
   const arms: Arm[] = [];
   if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
@@ -584,6 +607,20 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else if (prop === "point") {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.3 * T.a + 16 * u, S[1] + 0.2 * HH], [tcx + 1.6 * T.a + 38 * u, S[1] + 0.48 * HH]], front: true });
+    } else if (isZeitung || prop === "fernglas" || prop === "schaufel" || prop === "kiste") { // beide Hände
+      arms.pop();
+      const ziele: Record<string, [P2, P2]> = {
+        zeitung: [[tcx - 0.95 * T.a, chin + 0.46 * HH], [tcx + 0.95 * T.a, chin + 0.46 * HH]],
+        fernglas: [[300 - 14 * u, hc + 6 * u], [300 + 24 * u, hc + 6 * u]],
+        schaufel: [[tcx - 0.5 * T.a, chin + 0.5 * HH], [tcx + 0.9 * T.a, chin + 0.15 * HH]],
+        kiste: [[tcx - 0.55 * T.a, crown - 0.02 * HH], [tcx + 0.75 * T.a, crown + 0.02 * HH]],
+      };
+      const [Lh, Rh] = ziele[isZeitung ? "zeitung" : (prop as string)];
+      arms.push({ pts: [sh(-1), [tcx - 1.15 * T.a - 6 * u, (sh(-1)[1] + Lh[1]) / 2 + 0.1 * HH], Lh], front: true });
+      arms.push({ pts: [sh(1), [tcx + 1.15 * T.a + 6 * u, (sh(1)[1] + Rh[1]) / 2 + 0.1 * HH], Rh], front: true });
+    } else if (isNotiz || prop === "tasse") { // eine Hand vor der Brust
+      const S = sh(1);
+      arms.push({ pts: [S, [tcx + 1.05 * T.a + 4 * u, S[1] + 0.42 * HH], [tcx + 0.3 * T.a, chin + 0.55 * HH]], front: true });
     } else if (isBlume) { // Blume vor dem Mund
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.1 * T.a + 6 * u, S[1] + 0.3 * HH], [300 + 18 * u, hc + 0.55 * HH]], front: true });
@@ -655,6 +692,22 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
     p.inkRing(tp, ow, thick);
   }
+  if (isZeitung) { // aufgeschlagene Zeitung mit Schlagzeile, Spalten
+    const k = (prop as ["zeitung", number])[1], x0 = tcx - 1.25 * T.a, x1 = tcx + 1.25 * T.a, y0 = chin + 0.12 * HH, y1 = chin + 0.98 * HH;
+    p.poly([[x0, y0 + 6 * u], [tcx, y0], [x1, y0 + 6 * u], [x1 - 3 * u, y1], [tcx, y1 - 6 * u], [x0 + 3 * u, y1]], "#efe9d8", 2.4 * u);
+    p.stroke([[tcx, y0], [tcx, y1 - 6 * u]], 1.4 * u);
+    const kopf = ["NACHT? WELCHE NACHT?", "WETTER: HELL"][k % 2];
+    p.g.save(); p.g.fillStyle = "#2a2422"; p.g.textAlign = "center"; p.g.textBaseline = "middle";
+    let fs = 0.15 * HH; p.g.font = `bold ${fs}px Georgia, serif`;
+    while (fs > 8 && p.g.measureText(kopf).width > (x1 - x0) * 0.92) { fs -= 1; p.g.font = `bold ${fs}px Georgia, serif`; }
+    p.g.fillText(kopf, tcx, y0 + 0.16 * HH); p.g.restore();
+    for (let c = 0; c < 4; c++) for (let l = 0; l < 6; l++) { const cx2 = x0 + 8 * u + c * ((x1 - x0 - 16 * u) / 4); p.stroke([[cx2, y0 + 0.32 * HH + l * 0.09 * HH], [cx2 + (x1 - x0) / 4 - 14 * u, y0 + 0.32 * HH + l * 0.09 * HH]], 1.6 * u, "#9a948a"); }
+  }
+  if (prop === "schaufel") {
+    p.band([[tcx - 1.0 * T.a, chin + 0.75 * HH], [tcx + 1.3 * T.a, chin - 0.1 * HH]], "#8a5a34", 5 * u, 1.5 * u, "round");
+    p.poly([[tcx - 1.0 * T.a - 10 * u, chin + 0.72 * HH], [tcx - 1.0 * T.a + 8 * u, chin + 0.82 * HH], [tcx - 1.25 * T.a + 2 * u, chin + 1.15 * HH], [tcx - 1.35 * T.a - 10 * u, chin + 1.0 * HH]], "#8d949c", 2 * u);
+  }
+  if (prop === "kiste") p.poly(rrect(tcx - 0.85 * T.a, crown - 0.55 * HH, tcx + 1.05 * T.a, crown + 0.02 * HH, 4 * u), "#a87a4a", 2.4 * u);
   if (o.scarf) {
     p.band([[tcx - 0.62 * T.a, chin + 0.07 * HH], [tcx + 0.62 * T.a, chin + 0.07 * HH]], o.scarf, 0.1 * HH, 1.6 * u, "round");
     p.band([[tcx + 0.25 * T.a, chin + 0.1 * HH], [tcx + 0.42 * T.a, chin + 0.42 * HH]], o.scarf, 0.08 * HH, 1.6 * u, "round");
@@ -712,7 +765,28 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
+  if (o.bart) { // Vollbart um Kinn und Wangen (Mund bleibt sichtbar)
+    const bp = ellPts(300 + 6 * u * facing, hc + 0.34 * H.b, 0.66 * H.a, 0.72 * H.b, 5, 175);
+    p.shadedFill(bp, o.bart, shade(o.bart, 0.75), light, H.a, 0.3); p.poly(bp, null, ow * 0.7);
+    p.ell(300 + 8 * u * facing, hc + 20 * u, 13 * u, 7 * u, skin, 0);
+  }
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+  if (o.brille) for (const sd of [-1, 1]) { p.ell(300 + 7 * u * facing + sd * 13 * u, hc, 10 * u, 9 * u, null, 2.2 * u); if (sd < 0) p.stroke([[300 + 7 * u * facing - 3 * u, hc - 2 * u], [300 + 7 * u * facing + 3 * u, hc - 2 * u]], 2 * u); }
+  if (prop === "fernglas") for (const sd of [-1, 1]) { p.ell(300 + 7 * u * facing + sd * 13 * u, hc + 2 * u, 11 * u, 13 * u, "#2e2a30", 2.4 * u); p.ell(300 + 7 * u * facing + sd * 13 * u, hc + 2 * u, 6 * u, 7 * u, "#5d7aa0", 1.4 * u); }
+  if (isNotiz || prop === "tasse") {
+    const a2 = arms.find((x) => x.front);
+    if (a2) {
+      const [hx, hy] = a2.pts[2];
+      if (prop === "tasse") { p.poly([[hx - 12 * u, hy - 14 * u], [hx + 12 * u, hy - 14 * u], [hx + 9 * u, hy + 4 * u], [hx - 9 * u, hy + 4 * u]], "#f0ece0", 2 * u); p.arc(hx + 14 * u, hy - 6 * u, 5 * u, 6 * u, -90, 90, 2 * u); }
+      else {
+        const k = (prop as ["notiz", number])[1];
+        p.poly([[hx - 30 * u, hy - 38 * u], [hx + 30 * u, hy - 38 * u], [hx + 30 * u, hy + 8 * u], [hx - 30 * u, hy + 8 * u]], "#f2ecd8", 2 * u);
+        p.g.save(); p.g.fillStyle = "#2a2a6a"; p.g.font = `bold ${10 * u}px Georgia, serif`; p.g.textAlign = "center";
+        p.g.fillText(["KRATER: ___", "KRATER: ?"][k % 2], hx, hy - 12 * u); p.g.restore();
+      }
+      p.dot(hx, hy, 7 * u);
+    }
+  }
   if (prop === "telescope") { // Messingrohr vom rechten Auge schräg nach oben, Hand davor
     const ex = 300 + 13 * u * (1 + 0.5 * facing), ey = hc;
     p.band([[ex, ey], [ex + 100 * u, ey - 52 * u]], "#c79a3e", 12 * u, 2 * u, "butt");
@@ -1101,4 +1175,60 @@ export const elch = (p: Pen, light = DEF_LIGHT, blink = 0, chew = 0) => {
     p.poly(pts, ant, 6);
   }
   p.rot = null;
+};
+
+// ---------------- Tunguska: Tiere ----------------
+/** Rentier im Profil nach links (600 x 1000, Hufe bei 975); kau 0..1 */
+export const rentier = (p: Pen, light = DEF_LIGHT, blink = 0, kau = 0, kopfHoch = 0) => {
+  const fell = "#8a6e52", hell = "#e8dcc4", dunkel = "#4e3a2a", thick = thickAngle(light), ow = 8;
+  p.rot = [0, 0, 0, 40, 60];
+  for (const [x, w] of [[180, 18], [225, 18], [395, 18], [435, 18]] as const) { p.stroke([[x, 640], [x - 3, 900]], w + 8, INK); p.stroke([[x, 640], [x - 3, 900]], w, dunkel); p.ell(x - 3, 904, 14, 9, INK, 0); }
+  const body = blobPts(310, 590, { a: 160, b: 85, nTop: 2.2, nBot: 2.4, egg: 0.04, asym: 0.08, rot: rad(-3), noise: 0.01, seed: 41 });
+  p.gradFill(body, fell, mul(fell, SH_CLOTH), light); p.inkRing(body, ow, thick);
+  p.ell(200, 600, 45, 55, hell, 0); // helle Brust
+  const ky = 420 - 40 * kopfHoch;
+  p.poly([[230, 540], [190, ky + 40], [150, ky + 30], [175, 590]], fell, ow * 0.8);
+  const head = blobPts(140, ky, { a: 58, b: 40, nTop: 2.2, nBot: 2.2, egg: -0.05, asym: 0, rot: rad(-15), noise: 0.01, seed: 42 });
+  p.shadedFill(head, fell, mul(fell, SH_SKIN), light, 58); p.inkRing(head, ow * 0.9, thick);
+  p.ell(92, ky + 22 + 3 * kau, 28, 20, hell, 5);
+  p.ell(78, ky + 16, 5, 4, INK, 0);
+  if (blink > 0.5) p.stroke([[140, ky - 6], [156, ky - 6]], 4); else p.ell(148, ky - 6, 5, 7, INK, 0);
+  p.ell(175, ky - 22, 22, 9, fell, 5, 0, 360, -30);
+  const ant = "#e8d6b0";
+  for (const sx of [0, 22]) {
+    const base: P2 = [150 + sx, ky - 30];
+    p.stroke([base, [130 + sx, ky - 110], [160 + sx, ky - 190]], 9, INK); p.stroke([base, [130 + sx, ky - 110], [160 + sx, ky - 190]], 5, ant);
+    for (const [a, b] of [[[132 + sx, ky - 100], [100 + sx, ky - 130]], [[140 + sx, ky - 150], [118 + sx, ky - 185]], [[152 + sx, ky - 175], [180 + sx, ky - 200]]] as [P2, P2][]) { p.stroke([a, b], 8, INK); p.stroke([a, b], 4.5, ant); }
+  }
+  p.poly([[470, 560], [500, 540], [490, 590]], fell, 5);
+  p.rot = null;
+};
+/** Hund (Husky-artig), sitzend, schaut zur Kamera; bellt 0..1 */
+export const hund = (p: Pen, light = DEF_LIGHT, blink = 0, bellt = 0, schreck = 0) => {
+  const fell = "#6e6a68", hell = "#ece6dc", thick = thickAngle(light), ow = 8;
+  const body = blobPts(300, 760, { a: 120, b: 150, nTop: 2.2, nBot: 2.6, egg: 0.12, asym: 0, rot: 0, noise: 0.01, seed: 51 });
+  p.gradFill(body, fell, mul(fell, SH_CLOTH), light); p.inkRing(body, ow, thick);
+  p.ell(300, 760, 60, 100, hell, 0);
+  for (const sx of [-1, 1]) { p.stroke([[300 + sx * 50, 820], [300 + sx * 55, 960]], 30, INK); p.stroke([[300 + sx * 50, 820], [300 + sx * 55, 960]], 22, hell); }
+  p.stroke([[400, 900], [470, 820 - 60 * schreck]], 22, INK); p.stroke([[400, 900], [470, 820 - 60 * schreck]], 15, fell);
+  const head = blobPts(300, 520, { a: 105, b: 90, nTop: 2.0, nBot: 2.3, egg: -0.1, asym: 0, rot: 0, noise: 0.01, seed: 52 });
+  for (const sx of [-1, 1]) p.poly([[300 + sx * 40, 450], [300 + sx * 95, 330 - 30 * schreck], [300 + sx * 100, 470]], fell, ow);
+  p.shadedFill(head, fell, mul(fell, SH_SKIN), light, 105); p.inkRing(head, ow, thick);
+  p.ell(300, 565, 62, 48, hell, 0);
+  p.ell(300, 540, 14, 10, INK, 0);
+  if (bellt > 0.3) p.ell(300, 585, 22, 18 * bellt, MOUTH, 4); else p.arc(300, 570, 20, 10, 20, 160, 4);
+  for (const sx of [-1, 1]) { if (blink > 0.5) p.stroke([[300 + sx * 38 - 9, 490], [300 + sx * 38 + 9, 490]], 4.5); else if (schreck > 0.5) { p.ell(300 + sx * 38, 490, 13, 13, WHITE, 3); p.dot(300 + sx * 38, 492, 4); } else p.ell(300 + sx * 38, 490, 6, 8, INK, 0); }
+};
+/** Katze, sitzend auf der Lehne, Schwanz schwingt */
+export const katze = (p: Pen, light = DEF_LIGHT, blink = 0, schwanz = 0) => {
+  const fell = "#3a3436", thick = thickAngle(light), ow = 8;
+  p.stroke([[380, 900], [470 + 30 * schwanz, 760], [450 + 40 * schwanz, 660]], 30, INK); p.stroke([[380, 900], [470 + 30 * schwanz, 760], [450 + 40 * schwanz, 660]], 22, fell);
+  const body = blobPts(300, 800, { a: 105, b: 165, nTop: 2.0, nBot: 2.8, egg: 0.2, asym: 0, rot: 0, noise: 0.01, seed: 61 });
+  p.gradFill(body, fell, mul(fell, SH_CLOTH), light); p.inkRing(body, ow, thick);
+  const head = blobPts(300, 560, { a: 95, b: 80, nTop: 2.1, nBot: 2.3, egg: -0.08, asym: 0, rot: 0, noise: 0.01, seed: 62 });
+  for (const sx of [-1, 1]) p.poly([[300 + sx * 30, 500], [300 + sx * 80, 410], [300 + sx * 90, 520]], fell, ow);
+  p.shadedFill(head, fell, mul(fell, SH_SKIN), light, 95); p.inkRing(head, ow, thick);
+  for (const sx of [-1, 1]) { if (blink > 0.5) p.stroke([[300 + sx * 34 - 12, 560], [300 + sx * 34 + 12, 560]], 4.5, "#e8d87a"); else { p.ell(300 + sx * 34, 558, 14, 12, "#e8d87a", 3); p.ell(300 + sx * 34, 558, 3, 10, INK, 0); } }
+  p.poly([[294, 590], [306, 590], [300, 598]], "#d88a9a", 2);
+  for (const sx of [-1, 1]) for (const dy of [-6, 6]) p.stroke([[300 + sx * 30, 600 + dy], [300 + sx * 90, 590 + dy * 2]], 2, "#bdb6b8");
 };

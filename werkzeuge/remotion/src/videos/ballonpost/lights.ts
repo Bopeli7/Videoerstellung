@@ -12,7 +12,7 @@ export type LightPreset = {
   sunCol: string; sunI: number; sky: string; ground: string; hemiI: number;         // three lights (unpatched mats only)
   bias: number; normalBias: number;
 };
-export type LightKey = "day" | "golden" | "night";
+export type LightKey = "day" | "golden" | "night" | "hellnacht";
 export const LIGHTS: Record<LightKey, LightPreset> = {
   day: {
     az: 75, el: 48, // v3: tiefere Schatten (shade, lift), mehr Kontrast
@@ -41,6 +41,17 @@ export const LIGHTS: Record<LightKey, LightPreset> = {
     blob: [0.55, 0.58, 0.7], actorShadow: false,
     top: "#0c1430", hor: "#2a3a66", skyCurve: [0.0, 0.5, 0.6], fog: "#24325c", fogNear: 30, fogFar: 340, sunDisc: "#000000",
     sunCol: "#b8c8ff", sunI: 1.2, sky: "#3a4a80", ground: "#1a1a2a", hemiI: 0.3,
+    bias: -0.00025, normalBias: 0.015,
+  },
+  // Tunguska: die "helle Nacht" 1908 in Irland. Kein Mond, keine Lampe, und trotzdem lesbar hell: kühles, weiches Licht
+  // von einem leuchtenden Himmel, tiefer Himmel dunkelblau, am Horizont ein blasses Gelbgrün.
+  hellnacht: {
+    az: 160, el: 22,
+    lit: [0.4, 0.45, 0.6], shade: [0.13, 0.14, 0.24], lift: [0.04, 0.05, 0.1], lambert: 0.3, sideK: 0.86, term: 0.25,
+    charTint: [0.78, 0.84, 0.95], charShade: 0.85, charGrad: 0.07, bodyGrad: 0.2, sideTint: [0.85, 0.88, 1.0],
+    blob: [0.55, 0.58, 0.72], actorShadow: false,
+    top: "#1c2a55", hor: "#e0e2bc", skyCurve: [0.0, 0.5, 0.6], fog: "#9aa6b6", fogNear: 40, fogFar: 420, sunDisc: "#000000",
+    sunCol: "#d8e0ff", sunI: 1.4, sky: "#9fb0d0", ground: "#2a2a3a", hemiI: 0.35,
     bias: -0.00025, normalBias: 0.015,
   },
 };
@@ -78,5 +89,12 @@ export const LOOK: Record<LightKey, WorldLook> = {
     cloud: { lit: "#5a6a9a", mid: "#3e4c7a", shade: "#2a3560" },
     bounce: [0, 0, 0],
     sat: 0.72, // Mondlicht entsättigt: sonst leuchtet beschienenes Gras grell grün neben den Schattenfassaden
+  },
+  hellnacht: {
+    sky: { c: ["#e6e4bc", "#c6d2c4", "#8aa0bc", "#41598c", "#1a2652"], e: [0, 4, 12, 26, 55] },
+    water: { near: "#22304e", mid: "#2a3a5c", far: "#8a98a8", crest: "#c8d0d8", trough: "#141e36", glint: "#f0f0e0", shade: [0.5, 0.56, 0.72] },
+    cloud: { lit: "#d8dcc8", mid: "#9aa6b8", shade: "#5a6688" },
+    bounce: [0, 0, 0],
+    sat: 0.9,
   },
 };

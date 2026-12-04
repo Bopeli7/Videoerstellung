@@ -31,3 +31,7 @@ werkzeuge/remotion/out/
 # Ton: Zwischenstände
 projekte/*/ton/_cache/
 projekte/*/ton/__pycache__/
+
+# 3D-Modellpakete (CC0, jederzeit neu ladbar; siehe assets/QUELLEN.md)
+werkzeuge/remotion/public/kenney/
+werkzeuge/remotion/public/bridge/kenney/

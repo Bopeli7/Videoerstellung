@@ -174,11 +174,11 @@ export const GRADE_NIGHT: GradeParams = {
   tintS: [0.018, -0.004], tintM: [0.006, 0], tintH: [-0.01, 0.008],
   vig: [0.22, 0.4],
 };
-export const GRADES: Record<LightKey, GradeParams> = { day: GRADE_DAY2, golden: GRADE_GOLDEN2, night: GRADE_NIGHT };
+export const GRADES: Record<LightKey, GradeParams> = { day: GRADE_DAY2, golden: GRADE_GOLDEN2, night: GRADE_NIGHT, hellnacht: GRADE_NIGHT };
 /** One strength (0..1, the effect's `amount`) per preset, set against the NEW world (bridge_world, 2026-10-31): full-strength
  *  presets overshot (day median Y' .59-.67 vs target .571, golden .58 vs .52); day 0.65 / golden 0.45 land at
  *  .54-.62 / ~.52. Re-fit the presets (grade.md 5.C) after the merge and raise these again. */
-export const GRADE_STRENGTH: Record<LightKey, number> = { day: 1, golden: 1, night: 1 };
+export const GRADE_STRENGTH: Record<LightKey, number> = { day: 1, golden: 1, night: 1, hellnacht: 0.8 };
 /** Apply the preset of a light to the effect (only touches uniforms when the light changes). */
 export function gradeFor(fx: GradeEffect, light: LightKey) {
   const tag = fx as unknown as { _light?: string };

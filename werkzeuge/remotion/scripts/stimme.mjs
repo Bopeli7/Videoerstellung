@@ -18,7 +18,12 @@ import { fileURLToPath } from "node:url";
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const ENV = path.join(REPO, ".env");
-if (!process.env.ELEVENLABS_API_KEY && fs.existsSync(ENV)) process.loadEnvFile(ENV); // muss vor dem SDK-Import passieren
+// .env hat Vorrang vor einer (evtl. veralteten) Windows-Umgebungsvariablen; muss vor dem SDK-Import passieren
+if (fs.existsSync(ENV)) {
+  const zeile = fs.readFileSync(ENV, "utf8").split(String.fromCharCode(10)).map((l) => l.trim()).find((l) => l.startsWith("ELEVENLABS_API_KEY"));
+  const m = zeile ? [zeile, zeile.slice(zeile.indexOf("=") + 1).trim().replace(/^["']|["']$/g, "")] : null;
+  if (m) process.env.ELEVENLABS_API_KEY = m[1].trim();
+}
 if (!process.env.ELEVENLABS_API_KEY) {
   console.error("ELEVENLABS_API_KEY fehlt. Im Ordner videoerstellung `npx -y @elevenlabs/cli@latest onboard init` ausführen.");
   process.exit(1);
@@ -41,7 +46,7 @@ const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").rep
 // Sprechertext: nummerierte Zeilen unter "## Sprechertext" bis zur nächsten Überschrift
 function readNarration(dir) {
   const md = fs.readFileSync(path.join(dir, "skript.md"), "utf8");
-  const sec = md.split(/^## Sprechertext\s*$/m)[1];
+  const sec = md.split(/^## Sprechertext\b.*$/m)[1];
   if (!sec) throw new Error("Abschnitt '## Sprechertext' nicht gefunden");
   const lines = sec.split(/^## /m)[0].split(/\r?\n/).map((l) => l.match(/^\s*\d+\.\s+(.*\S)\s*$/)?.[1]).filter(Boolean);
   return lines.map((l) => l.replace(/[«»„“”]/g, "")); // Guillemets nicht sprechen lassen

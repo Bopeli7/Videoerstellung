@@ -1,0 +1,914 @@
+{
+ "fps": 30,
+ "total": 2020,
+ "scenes": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 136,
+   "text": "Neunzehnhundertacht konnte man in Irland um Mitternacht Zeitung lesen Ohne Lampe",
+   "words": [
+    {
+     "w": "Neunzehnhundertacht",
+     "f": 0
+    },
+    {
+     "w": "konnte",
+     "f": 29
+    },
+    {
+     "w": "man",
+     "f": 36
+    },
+    {
+     "w": "in",
+     "f": 41
+    },
+    {
+     "w": "Irland",
+     "f": 47
+    },
+    {
+     "w": "um",
+     "f": 58
+    },
+    {
+     "w": "Mitternacht",
+     "f": 63
+    },
+    {
+     "w": "Zeitung",
+     "f": 77
+    },
+    {
+     "w": "lesen",
+     "f": 86
+    },
+    {
+     "w": "Ohne",
+     "f": 108
+    },
+    {
+     "w": "Lampe",
+     "f": 115
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "a": 136,
+   "b": 261,
+   "text": "Schuld war ein Stein aus dem All der über Sibirien explodiert ist",
+   "words": [
+    {
+     "w": "Schuld",
+     "f": 138
+    },
+    {
+     "w": "war",
+     "f": 150
+    },
+    {
+     "w": "ein",
+     "f": 154
+    },
+    {
+     "w": "Stein",
+     "f": 159
+    },
+    {
+     "w": "aus",
+     "f": 169
+    },
+    {
+     "w": "dem",
+     "f": 175
+    },
+    {
+     "w": "All",
+     "f": 180
+    },
+    {
+     "w": "der",
+     "f": 194
+    },
+    {
+     "w": "über",
+     "f": 199
+    },
+    {
+     "w": "Sibirien",
+     "f": 203
+    },
+    {
+     "w": "explodiert",
+     "f": 220
+    },
+    {
+     "w": "ist",
+     "f": 232
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "a": 261,
+   "b": 426,
+   "text": "Dreissigster Juni früh am Morgen Fünf bis zehn Kilometer über der Taiga zerreisst es ihn",
+   "words": [
+    {
+     "w": "Dreissigster",
+     "f": 263
+    },
+    {
+     "w": "Juni",
+     "f": 278
+    },
+    {
+     "w": "früh",
+     "f": 298
+    },
+    {
+     "w": "am",
+     "f": 305
+    },
+    {
+     "w": "Morgen",
+     "f": 309
+    },
+    {
+     "w": "Fünf",
+     "f": 332
+    },
+    {
+     "w": "bis",
+     "f": 340
+    },
+    {
+     "w": "zehn",
+     "f": 348
+    },
+    {
+     "w": "Kilometer",
+     "f": 353
+    },
+    {
+     "w": "über",
+     "f": 371
+    },
+    {
+     "w": "der",
+     "f": 375
+    },
+    {
+     "w": "Taiga",
+     "f": 380
+    },
+    {
+     "w": "zerreisst",
+     "f": 392
+    },
+    {
+     "w": "es",
+     "f": 407
+    },
+    {
+     "w": "ihn",
+     "f": 413
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "a": 426,
+   "b": 518,
+   "text": "Die Explosion rund tausendmal Hiroshima",
+   "words": [
+    {
+     "w": "Die",
+     "f": 428
+    },
+    {
+     "w": "Explosion",
+     "f": 433
+    },
+    {
+     "w": "rund",
+     "f": 459
+    },
+    {
+     "w": "tausendmal",
+     "f": 468
+    },
+    {
+     "w": "Hiroshima",
+     "f": 489
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "a": 518,
+   "b": 641,
+   "text": "Fünfundsechzig Kilometer entfernt sitzt Sergei Semjonow vor seinem Handelsposten",
+   "words": [
+    {
+     "w": "Fünfundsechzig",
+     "f": 520
+    },
+    {
+     "w": "Kilometer",
+     "f": 538
+    },
+    {
+     "w": "entfernt",
+     "f": 550
+    },
+    {
+     "w": "sitzt",
+     "f": 563
+    },
+    {
+     "w": "Sergei",
+     "f": 570
+    },
+    {
+     "w": "Semjonow",
+     "f": 582
+    },
+    {
+     "w": "vor",
+     "f": 599
+    },
+    {
+     "w": "seinem",
+     "f": 603
+    },
+    {
+     "w": "Handelsposten",
+     "f": 611
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "a": 641,
+   "b": 731,
+   "text": "Plötzlich wird es so heiss als würde sein Hemd brennen",
+   "words": [
+    {
+     "w": "Plötzlich",
+     "f": 643
+    },
+    {
+     "w": "wird",
+     "f": 655
+    },
+    {
+     "w": "es",
+     "f": 659
+    },
+    {
+     "w": "so",
+     "f": 665
+    },
+    {
+     "w": "heiss",
+     "f": 670
+    },
+    {
+     "w": "als",
+     "f": 687
+    },
+    {
+     "w": "würde",
+     "f": 690
+    },
+    {
+     "w": "sein",
+     "f": 698
+    },
+    {
+     "w": "Hemd",
+     "f": 703
+    },
+    {
+     "w": "brennen",
+     "f": 710
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "a": 731,
+   "b": 800,
+   "text": "Dann schleudert ihn die Druckwelle vom Stuhl",
+   "words": [
+    {
+     "w": "Dann",
+     "f": 733
+    },
+    {
+     "w": "schleudert",
+     "f": 743
+    },
+    {
+     "w": "ihn",
+     "f": 755
+    },
+    {
+     "w": "die",
+     "f": 758
+    },
+    {
+     "w": "Druckwelle",
+     "f": 762
+    },
+    {
+     "w": "vom",
+     "f": 774
+    },
+    {
+     "w": "Stuhl",
+     "f": 780
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "a": 800,
+   "b": 866,
+   "text": "Achtzig Millionen Bäume fallen um",
+   "words": [
+    {
+     "w": "Achtzig",
+     "f": 802
+    },
+    {
+     "w": "Millionen",
+     "f": 814
+    },
+    {
+     "w": "Bäume",
+     "f": 828
+    },
+    {
+     "w": "fallen",
+     "f": 837
+    },
+    {
+     "w": "um",
+     "f": 847
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "a": 866,
+   "b": 937,
+   "text": "Zum Glück liegt dieser Wald am Ende der Welt",
+   "words": [
+    {
+     "w": "Zum",
+     "f": 868
+    },
+    {
+     "w": "Glück",
+     "f": 872
+    },
+    {
+     "w": "liegt",
+     "f": 881
+    },
+    {
+     "w": "dieser",
+     "f": 888
+    },
+    {
+     "w": "Wald",
+     "f": 895
+    },
+    {
+     "w": "am",
+     "f": 902
+    },
+    {
+     "w": "Ende",
+     "f": 908
+    },
+    {
+     "w": "der",
+     "f": 916
+    },
+    {
+     "w": "Welt",
+     "f": 920
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "a": 937,
+   "b": 1054,
+   "text": "Zum Pech schafft es deshalb neunzehn Jahre lang kein Forscher bis dorthin",
+   "words": [
+    {
+     "w": "Zum",
+     "f": 939
+    },
+    {
+     "w": "Pech",
+     "f": 945
+    },
+    {
+     "w": "schafft",
+     "f": 956
+    },
+    {
+     "w": "es",
+     "f": 964
+    },
+    {
+     "w": "deshalb",
+     "f": 967
+    },
+    {
+     "w": "neunzehn",
+     "f": 977
+    },
+    {
+     "w": "Jahre",
+     "f": 991
+    },
+    {
+     "w": "lang",
+     "f": 1001
+    },
+    {
+     "w": "kein",
+     "f": 1006
+    },
+    {
+     "w": "Forscher",
+     "f": 1016
+    },
+    {
+     "w": "bis",
+     "f": 1027
+    },
+    {
+     "w": "dorthin",
+     "f": 1031
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "a": 1054,
+   "b": 1204,
+   "text": "Neunzehnhundertsiebenundzwanzig kämpft sich Leonid Kulik durch und sucht einen riesigen Krater",
+   "words": [
+    {
+     "w": "Neunzehnhundertsiebenundzwanzig",
+     "f": 1056
+    },
+    {
+     "w": "kämpft",
+     "f": 1096
+    },
+    {
+     "w": "sich",
+     "f": 1104
+    },
+    {
+     "w": "Leonid",
+     "f": 1110
+    },
+    {
+     "w": "Kulik",
+     "f": 1121
+    },
+    {
+     "w": "durch",
+     "f": 1133
+    },
+    {
+     "w": "und",
+     "f": 1148
+    },
+    {
+     "w": "sucht",
+     "f": 1154
+    },
+    {
+     "w": "einen",
+     "f": 1164
+    },
+    {
+     "w": "riesigen",
+     "f": 1169
+    },
+    {
+     "w": "Krater",
+     "f": 1183
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "a": 1204,
+   "b": 1236,
+   "text": "Er findet keinen",
+   "words": [
+    {
+     "w": "Er",
+     "f": 1206
+    },
+    {
+     "w": "findet",
+     "f": 1210
+    },
+    {
+     "w": "keinen",
+     "f": 1217
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "a": 1236,
+   "b": 1332,
+   "text": "Alle Bäume liegen nach aussen wie Streichhölzer im Kreis",
+   "words": [
+    {
+     "w": "Alle",
+     "f": 1238
+    },
+    {
+     "w": "Bäume",
+     "f": 1244
+    },
+    {
+     "w": "liegen",
+     "f": 1254
+    },
+    {
+     "w": "nach",
+     "f": 1261
+    },
+    {
+     "w": "aussen",
+     "f": 1265
+    },
+    {
+     "w": "wie",
+     "f": 1283
+    },
+    {
+     "w": "Streichhölzer",
+     "f": 1286
+    },
+    {
+     "w": "im",
+     "f": 1306
+    },
+    {
+     "w": "Kreis",
+     "f": 1309
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "a": 1332,
+   "b": 1405,
+   "text": "Nur in der Mitte stehen sie noch Ohne Äste",
+   "words": [
+    {
+     "w": "Nur",
+     "f": 1334
+    },
+    {
+     "w": "in",
+     "f": 1339
+    },
+    {
+     "w": "der",
+     "f": 1342
+    },
+    {
+     "w": "Mitte",
+     "f": 1346
+    },
+    {
+     "w": "stehen",
+     "f": 1352
+    },
+    {
+     "w": "sie",
+     "f": 1359
+    },
+    {
+     "w": "noch",
+     "f": 1363
+    },
+    {
+     "w": "Ohne",
+     "f": 1379
+    },
+    {
+     "w": "Äste",
+     "f": 1386
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "a": 1405,
+   "b": 1494,
+   "text": "Der Grund Der Stein ist nie am Boden angekommen",
+   "words": [
+    {
+     "w": "Der",
+     "f": 1407
+    },
+    {
+     "w": "Grund",
+     "f": 1411
+    },
+    {
+     "w": "Der",
+     "f": 1428
+    },
+    {
+     "w": "Stein",
+     "f": 1432
+    },
+    {
+     "w": "ist",
+     "f": 1445
+    },
+    {
+     "w": "nie",
+     "f": 1450
+    },
+    {
+     "w": "am",
+     "f": 1455
+    },
+    {
+     "w": "Boden",
+     "f": 1460
+    },
+    {
+     "w": "angekommen",
+     "f": 1469
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "a": 1494,
+   "b": 1563,
+   "text": "Halt einen Föhn von oben über eine Wiese",
+   "words": [
+    {
+     "w": "Halt",
+     "f": 1496
+    },
+    {
+     "w": "einen",
+     "f": 1501
+    },
+    {
+     "w": "Föhn",
+     "f": 1509
+    },
+    {
+     "w": "von",
+     "f": 1520
+    },
+    {
+     "w": "oben",
+     "f": 1524
+    },
+    {
+     "w": "über",
+     "f": 1535
+    },
+    {
+     "w": "eine",
+     "f": 1539
+    },
+    {
+     "w": "Wiese",
+     "f": 1544
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "a": 1563,
+   "b": 1684,
+   "text": "Direkt darunter bleiben die Halme stehen rundherum werden sie flachgeblasen",
+   "words": [
+    {
+     "w": "Direkt",
+     "f": 1565
+    },
+    {
+     "w": "darunter",
+     "f": 1574
+    },
+    {
+     "w": "bleiben",
+     "f": 1586
+    },
+    {
+     "w": "die",
+     "f": 1594
+    },
+    {
+     "w": "Halme",
+     "f": 1597
+    },
+    {
+     "w": "stehen",
+     "f": 1603
+    },
+    {
+     "w": "rundherum",
+     "f": 1624
+    },
+    {
+     "w": "werden",
+     "f": 1644
+    },
+    {
+     "w": "sie",
+     "f": 1651
+    },
+    {
+     "w": "flachgeblasen",
+     "f": 1655
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "a": 1684,
+   "b": 1832,
+   "text": "Und der Staub Der stieg so hoch dass er um Mitternacht noch Sonnenlicht nach Europa streute",
+   "words": [
+    {
+     "w": "Und",
+     "f": 1686
+    },
+    {
+     "w": "der",
+     "f": 1690
+    },
+    {
+     "w": "Staub",
+     "f": 1693
+    },
+    {
+     "w": "Der",
+     "f": 1713
+    },
+    {
+     "w": "stieg",
+     "f": 1716
+    },
+    {
+     "w": "so",
+     "f": 1727
+    },
+    {
+     "w": "hoch",
+     "f": 1732
+    },
+    {
+     "w": "dass",
+     "f": 1746
+    },
+    {
+     "w": "er",
+     "f": 1751
+    },
+    {
+     "w": "um",
+     "f": 1755
+    },
+    {
+     "w": "Mitternacht",
+     "f": 1759
+    },
+    {
+     "w": "noch",
+     "f": 1772
+    },
+    {
+     "w": "Sonnenlicht",
+     "f": 1778
+    },
+    {
+     "w": "nach",
+     "f": 1793
+    },
+    {
+     "w": "Europa",
+     "f": 1797
+    },
+    {
+     "w": "streute",
+     "f": 1809
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "a": 1832,
+   "b": 1906,
+   "text": "Kulik suchte noch jahrelang nach dem Stein",
+   "words": [
+    {
+     "w": "Kulik",
+     "f": 1834
+    },
+    {
+     "w": "suchte",
+     "f": 1849
+    },
+    {
+     "w": "noch",
+     "f": 1857
+    },
+    {
+     "w": "jahrelang",
+     "f": 1862
+    },
+    {
+     "w": "nach",
+     "f": 1878
+    },
+    {
+     "w": "dem",
+     "f": 1884
+    },
+    {
+     "w": "Stein",
+     "f": 1887
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "a": 1906,
+   "b": 2020,
+   "text": "Und in Irland las man Zeitung ohne zu ahnen warum",
+   "words": [
+    {
+     "w": "Und",
+     "f": 1908
+    },
+    {
+     "w": "in",
+     "f": 1910
+    },
+    {
+     "w": "Irland",
+     "f": 1917
+    },
+    {
+     "w": "las",
+     "f": 1928
+    },
+    {
+     "w": "man",
+     "f": 1933
+    },
+    {
+     "w": "Zeitung",
+     "f": 1939
+    },
+    {
+     "w": "ohne",
+     "f": 1960
+    },
+    {
+     "w": "zu",
+     "f": 1968
+    },
+    {
+     "w": "ahnen",
+     "f": 1974
+    },
+    {
+     "w": "warum",
+     "f": 1990
+    }
+   ]
+  }
+ ]
+}
